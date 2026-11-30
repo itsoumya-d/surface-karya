@@ -71,5 +71,56 @@ print(f"Throughput: {bench.throughput_tokens_per_sec} tok/s, Memory saved: {benc
 - Quantization is performed in pure Python without custom hardware assembly kernels.
 - Memory estimation models parameter storage and excludes KV cache overhead.
 
+## Verify-and-Repair Quality Loop
+
+Production quality assurance and automated envelope repair loop (`verify_output`, `repair_output`) for generative UI components and agent surface action payloads. Scores incoming payloads from 0 to 100 against a declarative rubric (`rubric.json`), mechanically repairs routine formatting, whitespace, default structures, and bounded numeric scores across up to 3 iterative rounds, logs an append-only JSONL audit ledger, and reports non-mechanical defects for human review without speculative guessing.
+
+### Scoring Rubric
+
+Passing score threshold: **80 / 100**. Maximum repair rounds: **3**.
+
+| Check ID | Weight | Category | Fault Type | Verification & Repair Rule |
+|:---|:---:|:---|:---|:---|
+| `required_envelope` | 20 | Schema | Mechanical | Enforces required fields (`surface_id`, `component_type`, `props`, `status`). Defaults missing `props` to `{}` and `status` to `"READY"`. Missing IDs are reported as non-mechanical. |
+| `title_formatting` | 20 | Content | Mechanical | Validates non-empty title/label. Strips non-printable control characters (`\x00-\x1f`) and normalizes multi-space runs to single space. |
+| `component_type_valid` | 20 | Semantics | Non-Mechanical | Verifies component type belongs to supported UI catalog (`button`, `card`, `form`, `modal`, `table`, `input`, `chart`). Unrecognized types are reported for human review. |
+| `confidence_score_bounds` | 20 | Metric | Mechanical | Validates confidence score in `[0.0, 1.0]`. Clamps out-of-range floats or defaults missing scores to `1.0`. Non-numeric values are reported. |
+| `props_integrity` | 20 | Security | Mechanical | Strictly rejects prototype pollution keys (`__proto__`, `constructor`, `prototype`) from `props` dictionary. Removes malicious keys automatically. |
+
+### Before / After Example
+
+```python
+from surface_karya import verify_output, repair_output
+
+# 1. Incoming payload with routine mechanical faults
+broken_payload = {
+    "surface_id": "surface_checkout_card",
+    "component_type": "card",
+    "title": "  Payment   Details\x00\x07  ",  # Control characters & dirty whitespace
+    "confidence_score": 1.45,                 # Out of range (>1.0)
+    "props": {
+        "elevation": 2,
+        "__proto__": {"isAdmin": True},       # Prototype pollution key
+    },
+    # Missing status
+}
+
+# Initial score before repair
+score_before = verify_output(broken_payload)
+print(f"Before: score={score_before.score}/100, passed={score_before.passed}")
+# Output: Before: score=40/100, passed=False
+
+# 2. Automated repair loop with JSONL audit trail
+repair_result = repair_output(broken_payload, ledger_path="./repair_ledger.jsonl", max_rounds=3)
+print(f"After: score={repair_result.final_score}/100, passed={repair_result.passed}")
+print(f"Repairs: {repair_result.repaired_fields}")
+# Output: After: score=100/100, passed=True
+# Output: Repairs: ['status', 'title', 'confidence_score', 'props_security']
+```
+
+### Limits
+- Non-mechanical structural decisions (such as determining the semantic layout of an unrecognized widget or assigning new identifiers) are reported in `unresolved_issues` for human review rather than invented by heuristics.
+- Repair iterations are hard-capped at 3 rounds to guarantee deterministic execution bounds.
+
 ## License
 MIT

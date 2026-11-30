@@ -1,0 +1,36 @@
+{
+  "rubric_name": "surface_karya_rubric",
+  "threshold": 80,
+  "checks": [
+    {
+      "name": "required_envelope",
+      "weight": 20,
+      "mechanical": true,
+      "description": "Required fields 'surface_id', 'component_type', 'props', and 'status' present in payload"
+    },
+    {
+      "name": "title_formatting",
+      "weight": 20,
+      "mechanical": true,
+      "description": "Title is non-empty, stripped of irregular whitespace, and free of control characters"
+    },
+    {
+      "name": "component_type_valid",
+      "weight": 20,
+      "mechanical": false,
+      "description": "Component type belongs to recognized Generative UI catalog ('button', 'card', 'form', 'modal', 'table', 'input', 'chart')"
+    },
+    {
+      "name": "confidence_score_bounds",
+      "weight": 20,
+      "mechanical": true,
+      "description": "Confidence score is within valid bounded range [0.0, 1.0]"
+    },
+    {
+      "name": "props_integrity",
+      "weight": 20,
+      "mechanical": true,
+      "description": "Props dictionary free of prototype pollution keys ('__proto__', 'constructor', 'prototype') and valid dictionary structure"
+    }
+  ]
+}
