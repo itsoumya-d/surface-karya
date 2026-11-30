@@ -15,9 +15,18 @@ from .inference_pipeline import (
     ModelPrecisionProfile,
     QuantizationType,
 )
+from .verify_repair import (
+    CheckResult,
+    RepairResult,
+    VerificationScore,
+    load_rubric,
+    repair_output,
+    verify_output,
+)
 
 __all__ = [
     "AvailabilityMetrics",
+    "CheckResult",
     "DistillationConfig",
     "IncidentSeverity",
     "InferenceBatchResult",
@@ -27,5 +36,10 @@ __all__ = [
     "ProbeStatus",
     "ProductionAvailabilityMonitor",
     "QuantizationType",
+    "RepairResult",
     "ServiceEndpoint",
+    "VerificationScore",
+    "load_rubric",
+    "repair_output",
+    "verify_output",
 ]
