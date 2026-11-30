@@ -8,12 +8,24 @@ from .availability_monitor import (
     ProductionAvailabilityMonitor,
     ServiceEndpoint,
 )
+from .inference_pipeline import (
+    DistillationConfig,
+    InferenceBatchResult,
+    ModelPipelineEngine,
+    ModelPrecisionProfile,
+    QuantizationType,
+)
 
 __all__ = [
     "AvailabilityMetrics",
+    "DistillationConfig",
     "IncidentSeverity",
+    "InferenceBatchResult",
+    "ModelPipelineEngine",
+    "ModelPrecisionProfile",
     "ProbeResult",
     "ProbeStatus",
     "ProductionAvailabilityMonitor",
+    "QuantizationType",
     "ServiceEndpoint",
 ]
