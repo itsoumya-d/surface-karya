@@ -29,6 +29,14 @@ from .inference_pipeline import (
     ModelPrecisionProfile,
     QuantizationType,
 )
+from .task_verifier import (
+    BehaviorProbe,
+    CodingTaskSpec,
+    EnvironmentSpec,
+    ReproducibleTaskVerifier,
+    TaskVerificationError,
+    VerificationOutcome,
+)
 from .verify_repair import (
     CheckResult,
     RepairResult,
@@ -40,10 +48,13 @@ from .verify_repair import (
 
 __all__ = [
     "AvailabilityMetrics",
+    "BehaviorProbe",
     "BudgetExceededError",
     "CareAssistantWorkflowEngine",
     "CheckResult",
+    "CodingTaskSpec",
     "DistillationConfig",
+    "EnvironmentSpec",
     "ExecutionBudget",
     "HumanReviewRequiredError",
     "IncidentSeverity",
@@ -55,12 +66,15 @@ __all__ = [
     "ProductionAvailabilityMonitor",
     "QuantizationType",
     "RepairResult",
+    "ReproducibleTaskVerifier",
     "ServiceEndpoint",
     "StepExecutionStatus",
+    "TaskVerificationError",
     "ToolDefinition",
     "ToolNotFoundError",
     "ToolPermission",
     "UnauthorizedToolActionError",
+    "VerificationOutcome",
     "VerificationScore",
     "WorkflowGovernanceError",
     "WorkflowPlan",
