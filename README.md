@@ -198,5 +198,40 @@ print(f"Workflow completed: {plan.completed}, Result: {final_step.output}")
 - Tool execution is synchronous and in-process; distributed queue dispatch requires external task brokers (Celery / SQS).
 - Approvals are validated locally in-memory; enterprise deployments require persistent audit store integration.
 
+## Reproducible Task Environment & Deterministic Verifier
+
+The `surface_karya.task_verifier` module pins repository snapshots, runtime versions, and seeded dependencies (`EnvironmentSpec`) and runs behavioral probes (`ReproducibleTaskVerifier`) to accept valid multi-implementation solutions while rejecting hardcoded stubs.
+
+### Runnable Example
+
+```python
+from surface_karya import EnvironmentSpec, BehaviorProbe, CodingTaskSpec, ReproducibleTaskVerifier
+
+env = EnvironmentSpec(
+    base_image="python:3.11.8-slim",
+    runtime_version="3.11.8",
+    base_commit="a1b2c3d4",
+    dependencies={"pytest": "8.2.0"},
+)
+task = CodingTaskSpec(
+    task_id="rate-limit-clamp",
+    repo_slug="core/router",
+    problem_statement="Clamp remaining quota at zero",
+    environment=env,
+    probes=[
+        BehaviorProbe("p1", {"count": 2, "limit": 5}, 3),
+        BehaviorProbe("p2", {"count": 8, "limit": 5}, 0),
+    ],
+)
+
+verifier = ReproducibleTaskVerifier()
+outcome = verifier.verify_solution(task, lambda inp, _e: max(0, inp["limit"] - inp["count"]))
+print(f"Passed: {outcome.passed}, EnvHash: {outcome.environment_hash[:12]}")
+```
+
+### Limits
+- Execution probes run through an injected callable sandbox rather than launching Docker containers directly.
+- Environment hashing validates declared pins in `EnvironmentSpec` and does not inspect host OS packages.
+
 ## License
 MIT
