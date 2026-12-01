@@ -122,5 +122,81 @@ print(f"Repairs: {repair_result.repaired_fields}")
 - Non-mechanical structural decisions (such as determining the semantic layout of an unrecognized widget or assigning new identifiers) are reported in `unresolved_issues` for human review rather than invented by heuristics.
 - Repair iterations are hard-capped at 3 rounds to guarantee deterministic execution bounds.
 
+## Care Assistant Agent Workflow Engine
+
+The `surface_karya.care_assistant_workflow` module orchestrates agentic clinical tool workflows with permission boundaries, execution limits, and human-in-the-loop review checkpoints for chronic care decision support.
+
+### Features
+- Hierarchical permission tiers (`READ_ONLY`, `WRITE_AUDITED`, `RESTRICTED_HIGH_RISK`).
+- Tool registration with per-tool timeout boundaries.
+- Multi-step execution planning with configurable budget constraints (`max_steps`, `max_total_timeout_ms`).
+- Mandatory human review checkpoints for high-risk clinical actions before execution.
+- Physician review decision submission (`APPROVED` / `REJECTED`) with structured audit tracking.
+
+### Runnable Example
+
+```python
+from surface_karya.care_assistant_workflow import (
+    CareAssistantWorkflowEngine,
+    ToolDefinition,
+    ToolPermission,
+    WorkflowStep,
+    ExecutionBudget,
+    StepExecutionStatus,
+)
+
+# 1. Initialize workflow engine and register tools
+engine = CareAssistantWorkflowEngine()
+engine.register_tool(
+    ToolDefinition(
+        tool_id="retrieve_records",
+        name="Retrieve Patient Records",
+        description="Query electronic health records",
+        permission=ToolPermission.READ_ONLY,
+        timeout_ms=1000,
+    ),
+    handler=lambda inp: {"patient_id": inp["patient_id"], "conditions": ["Type 2 Diabetes"]},
+)
+engine.register_tool(
+    ToolDefinition(
+        tool_id="schedule_consult",
+        name="Schedule Specialist Consultation",
+        description="Schedule specialist clinical intervention",
+        permission=ToolPermission.RESTRICTED_HIGH_RISK,
+        requires_human_review=True,
+        timeout_ms=1000,
+    ),
+    handler=lambda inp: {"scheduled": True, "provider": "Endocrinology"},
+)
+
+# 2. Formulate workflow plan
+steps = [
+    WorkflowStep("step-1", "retrieve_records", {"patient_id": "pat-101"}),
+    WorkflowStep("step-2", "schedule_consult", {"patient_id": "pat-101"}),
+]
+plan = engine.create_plan({"patient_id": "pat-101"}, steps, budget=ExecutionBudget(max_steps=5))
+
+# 3. Execute until human review checkpoint
+executed = engine.run_to_checkpoint_or_completion(plan.plan_id)
+print(f"Step 2 status: {plan.steps[1].status.value}")  # awaiting_human_review
+
+# 4. Physician review and sign-off
+engine.submit_human_review(
+    plan_id=plan.plan_id,
+    step_index=1,
+    reviewer_id="dr_patel",
+    approved=True,
+    notes="Confirmed elevated HbA1c; proceed with consult.",
+)
+
+# 5. Complete execution
+final_step = engine.execute_next_step(plan.plan_id)
+print(f"Workflow completed: {plan.completed}, Result: {final_step.output}")
+```
+
+### Limits
+- Tool execution is synchronous and in-process; distributed queue dispatch requires external task brokers (Celery / SQS).
+- Approvals are validated locally in-memory; enterprise deployments require persistent audit store integration.
+
 ## License
 MIT
