@@ -239,5 +239,37 @@ Install and copy `skills/surface-karya-runtime/SKILL.md` into your agent skills 
 Verify the runtime CLI works with `pip install -e ".[test]" && python3 -m surface_karya.cli inspect-rubric`.
 First prompt: `"Use the surface-karya-runtime skill to inspect the rubric, dry-run verify and repair my UI payload JSON, and wait for my approval before writing any output files."`
 
+## Enterprise Security & Observability Guard
+
+The `surface_karya.enterprise_guard` module enforces tenant isolation, scoped RBAC token checks, grounded RAG source allowlists, prompt-injection detection, secret/PII redaction, and correlation-linked observability spans before tool execution.
+
+### Runnable Example
+
+```python
+from surface_karya import (
+    EnterpriseSecurityGuard,
+    IdentityContext,
+    SecurityPolicyConfig,
+    ToolInvocationRequest,
+)
+
+policy = SecurityPolicyConfig(
+    tenant_id="tenant-north",
+    allowed_audience="api://agent-runtime",
+    allowed_tools=("search_docs",),
+    allowed_sources=("kb://policy-v1",),
+    require_grounding=True,
+)
+guard = EnterpriseSecurityGuard(policy)
+identity = IdentityContext("svc-1", "tenant-north", "api://agent-runtime", ("rag.read",), expires_at=2000.0)
+req = ToolInvocationRequest("corr-1", "tenant-north", "search_docs", {"q": "policy", "tok": "Bearer secret12345"}, "rag.read", ("kb://policy-v1",))
+decision = guard.evaluate_action(identity, req, now_ts=1500.0)
+print(decision.allowed, decision.sanitized_payload["tok"], decision.span.correlation_id)
+```
+
+### Limits
+- Evaluates decoded `IdentityContext` claims; asymmetric JWT/OIDC signature validation happens upstream at the API gateway.
+- Buffers `ObservabilitySpan` records in memory unless a `span_sink` callback exports to OpenTelemetry/Log Analytics.
+
 ## License
 MIT
