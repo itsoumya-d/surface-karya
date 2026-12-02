@@ -1,0 +1,12 @@
+{
+  "surface_id": "surface_checkout_card",
+  "component_type": "card",
+  "title": "  Order   Summary\u0007  ",
+  "confidence_score": 1.35,
+  "props": {
+    "elevation": 2,
+    "__proto__": {
+      "isAdmin": true
+    }
+  }
+}
