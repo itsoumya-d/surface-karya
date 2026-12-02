@@ -1,0 +1,42 @@
+{
+  "surface_id": "ui-cohort-eng-us",
+  "title": "Engineering Cohort Pulse",
+  "country": "us",
+  "is_special_category": false,
+  "demographics": {
+    "department": "Engineering",
+    "region": "NA"
+  },
+  "responses": [
+    {
+      "response_id": "resp-1",
+      "survey_id": "pulse-q4",
+      "demographics": {"department": "Engineering", "region": "NA"},
+      "scores": {"engagement": 4.4, "clarity": 4.2}
+    },
+    {
+      "response_id": "resp-2",
+      "survey_id": "pulse-q4",
+      "demographics": {"department": "Engineering", "region": "NA"},
+      "scores": {"engagement": 4.6, "clarity": 4.4}
+    },
+    {
+      "response_id": "resp-3",
+      "survey_id": "pulse-q4",
+      "demographics": {"department": "Engineering", "region": "NA"},
+      "scores": {"engagement": 4.2, "clarity": 4.0}
+    },
+    {
+      "response_id": "resp-4",
+      "survey_id": "pulse-q4",
+      "demographics": {"department": "Engineering", "region": "NA"},
+      "scores": {"engagement": 4.8, "clarity": 4.6}
+    },
+    {
+      "response_id": "resp-5",
+      "survey_id": "pulse-q4",
+      "demographics": {"department": "Engineering", "region": "NA"},
+      "scores": {"engagement": 4.5, "clarity": 4.3}
+    }
+  ]
+}
