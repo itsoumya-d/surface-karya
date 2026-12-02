@@ -1,5 +1,14 @@
 """Surface Karya: Cross-platform Generative UI and agent-action runtime."""
 
+from .agent_observability import (
+    AgentEvaluationHarness,
+    AgentExecutionOutput,
+    AgentObservabilityError,
+    AgentTraceCase,
+    CaseEvaluationResult,
+    EvaluationReport,
+    RetrievalChunk,
+)
 from .availability_monitor import (
     AvailabilityMetrics,
     IncidentSeverity,
@@ -57,17 +66,24 @@ from .verify_repair import (
 )
 
 __all__ = [
+    "AgentEvaluationHarness",
+    "AgentExecutionOutput",
+    "AgentObservabilityError",
+    "AgentTraceCase",
     "AvailabilityMetrics",
     "BehaviorProbe",
     "BudgetExceededError",
     "CareAssistantWorkflowEngine",
+    "CaseEvaluationResult",
     "CheckResult",
     "CodingTaskSpec",
     "DistillationConfig",
     "EnterpriseGuardError",
     "EnterpriseSecurityGuard",
     "EnvironmentSpec",
+    "EvaluationReport",
     "ExecutionBudget",
+    "RetrievalChunk",
     "HumanReviewRequiredError",
     "IdentityContext",
     "IncidentSeverity",

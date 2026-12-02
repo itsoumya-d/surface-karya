@@ -271,5 +271,32 @@ print(decision.allowed, decision.sanitized_payload["tok"], decision.span.correla
 - Evaluates decoded `IdentityContext` claims; asymmetric JWT/OIDC signature validation happens upstream at the API gateway.
 - Buffers `ObservabilitySpan` records in memory unless a `span_sink` callback exports to OpenTelemetry/Log Analytics.
 
+## Grounded Agent Retrieval & Execution Audit Harness
+
+The `surface_karya.agent_observability` module evaluates multi-step agent execution against retrieved context chunks (`RetrievalChunk`), enforces citation grounding (rejecting fabricated or unretrieved IDs), tracks p95 latency and token budgets, and produces deterministic SHA-256 `audit_digest` reports.
+
+### Runnable Example
+
+```python
+from surface_karya import (
+    AgentEvaluationHarness,
+    AgentExecutionOutput,
+    AgentTraceCase,
+    RetrievalChunk,
+)
+
+harness = AgentEvaluationHarness(
+    retriever=lambda q: [RetrievalChunk("doc-1", f"Context for {q}", 0.92)],
+    runner=lambda c, chunks: AgentExecutionOutput([chunks[0].doc_id], "Grounded answer.", 110.0, 240),
+    min_retrieval_score=0.5,
+)
+report = harness.evaluate([AgentTraceCase("case-1", "cutover plan", ["doc-1"])])
+print(report.passed, report.p95_latency_ms, report.audit_digest[:12])
+```
+
+### Limits
+- Uses an injected retrieval callable rather than bundling external vector database SDK drivers.
+- Computes SHA-256 digests over summarized case verdicts rather than persisting raw prompt/completion transcripts.
+
 ## License
 MIT
