@@ -1,0 +1,11 @@
+{
+  "service_id": "checkout-api",
+  "url": "https://api.example.internal/health",
+  "target_sla_percent": 99.0,
+  "max_p99_latency_ms": 250.0,
+  "probes": [
+    {"status": "healthy", "latency_ms": 38.4, "timestamp": 1700000000.0},
+    {"status": "healthy", "latency_ms": 51.2, "timestamp": 1700000060.0},
+    {"status": "healthy", "latency_ms": 44.0, "timestamp": 1700000120.0}
+  ]
+}

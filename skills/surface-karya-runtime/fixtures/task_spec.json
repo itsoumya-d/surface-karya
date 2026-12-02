@@ -1,0 +1,15 @@
+{
+  "task_id": "quota-clamp-check",
+  "repo_slug": "core/runtime",
+  "problem_statement": "Validate deterministic environment pin and baseline probes",
+  "environment": {
+    "base_image": "python:3.11.8-slim",
+    "runtime_version": "3.11.8",
+    "base_commit": "a1b2c3d4",
+    "dependencies": {"pytest": "8.2.0"}
+  },
+  "probes": [
+    {"probe_id": "p1", "inputs": {"value": 10}, "expected_output": {"value": 10}},
+    {"probe_id": "p2", "inputs": {"value": 25}, "expected_output": {"value": 25}}
+  ]
+}

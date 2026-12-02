@@ -233,5 +233,11 @@ print(f"Passed: {outcome.passed}, EnvHash: {outcome.environment_hash[:12]}")
 - Execution probes run through an injected callable sandbox rather than launching Docker containers directly.
 - Environment hashing validates declared pins in `EnvironmentSpec` and does not inspect host OS packages.
 
+## Use it from an agent
+
+Install and copy `skills/surface-karya-runtime/SKILL.md` into your agent skills directory (`~/.claude/skills/` or `~/.codex/skills/`) or clone the repo alongside your workspace.
+Verify the runtime CLI works with `pip install -e ".[test]" && python3 -m surface_karya.cli inspect-rubric`.
+First prompt: `"Use the surface-karya-runtime skill to inspect the rubric, dry-run verify and repair my UI payload JSON, and wait for my approval before writing any output files."`
+
 ## License
 MIT
