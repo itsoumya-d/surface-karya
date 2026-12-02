@@ -298,5 +298,10 @@ print(report.passed, report.p95_latency_ms, report.audit_digest[:12])
 - Uses an injected retrieval callable rather than bundling external vector database SDK drivers.
 - Computes SHA-256 digests over summarized case verdicts rather than persisting raw prompt/completion transcripts.
 
+## Privacy Runtime Integration (`survey-analytics-privacy-runtime`)
+
+Together, `surface-karya` and `survey-analytics-privacy-runtime` enforce jurisdictional k-anonymity redaction on survey cohort metrics before verifying and rendering Generative UI chart cards.
+Run end-to-end with fixtures via `python integrations/survey-analytics-privacy-runtime/run_example.py --runtime-dir /path/to/survey-analytics-privacy-runtime`.
+
 ## License
 MIT
