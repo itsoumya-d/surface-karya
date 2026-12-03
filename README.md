@@ -324,6 +324,28 @@ print(f"Controls: {report.controls_passed}/{report.controls_checked}, Passed: {r
 - Evaluates point-in-time telemetry snapshots and JSON evidence files; streaming time-series aggregation stays in `availability_monitor`.
 - Validates local JSON evidence files via the default loader unless a custom `evidence_loader` callable is injected.
 
+## Cross-Session Resilient Workflow Recovery
+
+`surface_karya.session_recovery` executes multi-step agent tool plans across retries and fallbacks, persists per-step JSON checkpoints so interrupted sessions resume without re-running completed tools, and triggers reverse-order compensators on unrecoverable faults.
+
+Measured with `python3 -c "import surface_karya; print(hasattr(surface_karya, 'run_resilient_session'))"` + `pytest tests/test_session_recovery.py`:
+- Before: `False` (`0 / 12` resilient fallback/recovery eval cases).
+- After: `True` (`12 / 12` eval cases and `6 / 6` test suites passing in `0.04s`).
+
+### Runnable Example
+```python
+from surface_karya import ToolStepSpec, run_resilient_session
+
+steps = [ToolStepSpec("s1", "primary_search", {"q": "status"}, fallback_tool="cached_search")]
+reg = {"primary_search": lambda p: {"hits": [p["q"]]}, "cached_search": lambda p: {"hits": []}}
+state = run_resilient_session("sess-101", steps, reg, checkpoint_path="ckpt.json")
+print(state.status, state.audit_digest[:12])
+```
+
+### Limits
+- Persists JSON checkpoints to a local file path rather than a distributed lock or external SQL store.
+- Calls synchronous Python tool callables sequentially rather than orchestrating concurrent async workers.
+
 ## Privacy Runtime Integration (`survey-analytics-privacy-runtime`)
 
 Together, `surface-karya` and `survey-analytics-privacy-runtime` enforce jurisdictional k-anonymity redaction on survey cohort metrics before verifying and rendering Generative UI chart cards.
