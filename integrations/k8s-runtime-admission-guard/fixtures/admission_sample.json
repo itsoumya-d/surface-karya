@@ -1,0 +1,43 @@
+{
+  "surface_id": "k8s-deploy-card-01",
+  "title": "Platform Service Admission Status",
+  "country": "default",
+  "request": {
+    "uid": "admission-req-101",
+    "namespace": "platform-services",
+    "operation": "CREATE",
+    "object": {
+      "metadata": {
+        "name": "worker-service"
+      },
+      "spec": {
+        "volumes": [
+          {
+            "name": "tmp-buf",
+            "emptyDir": {}
+          }
+        ],
+        "containers": [
+          {
+            "name": "worker",
+            "image": "registry.internal/worker:1.4.2",
+            "resources": {
+              "limits": {
+                "memory": "512Mi"
+              }
+            },
+            "securityContext": {
+              "privileged": false,
+              "allowPrivilegeEscalation": false,
+              "runAsNonRoot": true,
+              "readOnlyRootFilesystem": true,
+              "capabilities": {
+                "drop": ["ALL"]
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
