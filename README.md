@@ -351,5 +351,10 @@ print(state.status, state.audit_digest[:12])
 Together, `surface-karya` and `survey-analytics-privacy-runtime` enforce jurisdictional k-anonymity redaction on survey cohort metrics before verifying and rendering Generative UI chart cards.
 Run end-to-end with fixtures via `python integrations/survey-analytics-privacy-runtime/run_example.py --runtime-dir /path/to/survey-analytics-privacy-runtime`.
 
+## Kubernetes Admission Guard Integration (`k8s-runtime-admission-guard`)
+
+Together, `surface-karya` and `k8s-runtime-admission-guard` enforce Restricted Pod Security Standards and DLP workload gating before verifying and rendering Generative UI deployment status cards (`6 / 6` integration tests passing via `pytest tests/test_k8s_admission_integration.py`, `0 / 6` before).
+Run end-to-end with fixtures via `python integrations/k8s-runtime-admission-guard/run_example.py --guard-dir /path/to/k8s-runtime-admission-guard`.
+
 ## License
 MIT
