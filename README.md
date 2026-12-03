@@ -356,5 +356,26 @@ Run end-to-end with fixtures via `python integrations/survey-analytics-privacy-r
 Together, `surface-karya` and `k8s-runtime-admission-guard` enforce Restricted Pod Security Standards and DLP workload gating before verifying and rendering Generative UI deployment status cards (`6 / 6` integration tests passing via `pytest tests/test_k8s_admission_integration.py`, `0 / 6` before).
 Run end-to-end with fixtures via `python integrations/k8s-runtime-admission-guard/run_example.py --guard-dir /path/to/k8s-runtime-admission-guard`.
 
+## Prompt Versioning, RAG Context & Experiment Orchestrator
+
+`surface_karya.prompt_orchestrator` adds versioned prompt rendering (`render_versioned_prompt`), deterministic relevance-filtered RAG context packing (`assemble_rag_context`), and offline A/B prompt experimentation (`evaluate_prompt_variants`).
+
+Measured with `pytest tests/test_prompt_orchestrator.py`:
+- Baseline ungrounded prompt (`baseline_ungrounded`): `0 / 10 (0.0%)`
+- Grounded RAG candidate (`grounded_v2`): `10 / 10 (100.0%)` in `0.02s` (`7 / 7` test suites passing)
+
+### Runnable Example
+```python
+from surface_karya import ContextChunk, PromptTemplate, render_versioned_prompt
+
+tpl = PromptTemplate("t1", "v2", "Task: {task}\nContext:\n{context}", ("task",))
+out = render_versioned_prompt(tpl, {"task": "verify SLA"}, [ContextChunk("doc-1", "SLA target 99.9%", 0.9, 12)], max_context_tokens=50)
+print(out.included_doc_ids, out.used_context_tokens)
+```
+
+### Limits
+- Context packing relies on caller-provided `token_estimate` counts rather than model-specific tokenizer bindings.
+- Evaluates deterministic offline executors without live LLM network calls.
+
 ## License
 MIT
