@@ -65,6 +65,13 @@ from .solution_contract import (
     SolutionTelemetry,
     evaluate_solution_contract,
 )
+from .session_recovery import (
+    RecoveryError,
+    ResilientSessionRunner,
+    SessionCheckpoint,
+    ToolStepSpec,
+    run_resilient_session,
+)
 from .verify_repair import (
     CheckResult,
     RepairResult,
@@ -109,10 +116,13 @@ __all__ = [
     "ProbeStatus",
     "ProductionAvailabilityMonitor",
     "QuantizationType",
+    "RecoveryError",
     "RepairResult",
     "ReproducibleTaskVerifier",
+    "ResilientSessionRunner",
     "SecurityPolicyConfig",
     "ServiceEndpoint",
+    "SessionCheckpoint",
     "SolutionContractGate",
     "SolutionTelemetry",
     "StepExecutionStatus",
@@ -121,6 +131,7 @@ __all__ = [
     "ToolInvocationRequest",
     "ToolNotFoundError",
     "ToolPermission",
+    "ToolStepSpec",
     "UnauthorizedToolActionError",
     "VerificationOutcome",
     "VerificationScore",
@@ -131,5 +142,6 @@ __all__ = [
     "load_policy_config",
     "load_rubric",
     "repair_output",
+    "run_resilient_session",
     "verify_output",
 ]
