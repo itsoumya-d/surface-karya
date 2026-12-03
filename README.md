@@ -298,6 +298,32 @@ print(report.passed, report.p95_latency_ms, report.audit_digest[:12])
 - Uses an injected retrieval callable rather than bundling external vector database SDK drivers.
 - Computes SHA-256 digests over summarized case verdicts rather than persisting raw prompt/completion transcripts.
 
+## Solution Contract Readiness Gate
+
+The `surface_karya.solution_contract` module maps client requirement clauses (`ContractClause` with `source_doc` and `control_id`) to quantitative production readiness controls (p95 latency SLA, error-rate ceiling, citation grounding floor, and verifiable on-disk JSON evidence) and emits an actionable remediation message for every failed check plus a deterministic SHA-256 `report_digest`.
+
+Measured with `python3 -c "import surface_karya; print(hasattr(surface_karya, 'evaluate_solution_contract'))"`:
+- Before: `False` (`0 / 4` client contract controls checked automatically).
+- After: `True` (`4 / 4` contract controls checked automatically via `evaluate_solution_contract`).
+
+### Runnable Example
+
+```python
+from pathlib import Path
+from surface_karya import ContractClause, SolutionTelemetry, evaluate_solution_contract
+
+Path("evidence.json").write_text('{"status": "verified"}\n', encoding="utf-8")
+clauses = [
+    ContractClause("REQ-1", "sow-v1.md#L12", "LATENCY-SLA", "p95 <= 450ms", 100, 450.0, 0.02, 0.95),
+]
+report = evaluate_solution_contract(clauses, SolutionTelemetry(310.0, 0.01, 0.98, True, "evidence.json"))
+print(f"Controls: {report.controls_passed}/{report.controls_checked}, Passed: {report.passed}")
+```
+
+### Limits
+- Evaluates point-in-time telemetry snapshots and JSON evidence files; streaming time-series aggregation stays in `availability_monitor`.
+- Validates local JSON evidence files via the default loader unless a custom `evidence_loader` callable is injected.
+
 ## Privacy Runtime Integration (`survey-analytics-privacy-runtime`)
 
 Together, `surface-karya` and `survey-analytics-privacy-runtime` enforce jurisdictional k-anonymity redaction on survey cohort metrics before verifying and rendering Generative UI chart cards.
