@@ -83,6 +83,14 @@ from .session_recovery import (
     ToolStepSpec,
     run_resilient_session,
 )
+from .service_catalog import (
+    AdoptionMetrics,
+    CatalogValidationError,
+    ProvisioningPlan,
+    ProvisionRequest,
+    SelfServiceCatalog,
+    ServiceTemplate,
+)
 from .verify_repair import (
     CheckResult,
     RepairResult,
@@ -140,6 +148,12 @@ __all__ = [
     "RepairResult",
     "ReproducibleTaskVerifier",
     "ResilientSessionRunner",
+    "AdoptionMetrics",
+    "CatalogValidationError",
+    "ProvisioningPlan",
+    "ProvisionRequest",
+    "SelfServiceCatalog",
+    "ServiceTemplate",
     "SecurityPolicyConfig",
     "ServiceEndpoint",
     "SessionCheckpoint",

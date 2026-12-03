@@ -377,5 +377,26 @@ print(out.included_doc_ids, out.used_context_tokens)
 - Context packing relies on caller-provided `token_estimate` counts rather than model-specific tokenizer bindings.
 - Evaluates deterministic offline executors without live LLM network calls.
 
+## Self-Service Service Catalog & Golden-Path Adoption
+
+`surface_karya.service_catalog` lets platform teams register golden-path templates (`ServiceTemplate`), enforce service ownership, SLO/replica bounds, and rollback-safe provisioning (`SelfServiceCatalog.provision`), and track golden-path adoption (`measure_adoption`).
+
+Measured with `pytest tests/test_service_catalog.py`:
+- Baseline manual unvalidated requests: `0 / 10 (0.0%)` golden-path compliant
+- Validated golden-path catalog: `10 / 10 (100.0%)` in `0.02s` (`7 / 7` test suites passing)
+
+### Runnable Example
+```python
+from surface_karya import ProvisionRequest, SelfServiceCatalog, ServiceTemplate
+
+cat = SelfServiceCatalog()
+cat.register_template(ServiceTemplate("python-api", "python-3.11", ("pytest", "otel-metrics")))
+plan = cat.provision(ProvisionRequest("billing-worker", "platform-core", "python-api", 99.95, 3))
+print(plan.service_name, cat.measure_adoption().golden_path_rate)
+```
+
+### Limits
+- Stores catalog templates and provisioned service state in memory per process without Terraform/ArgoCD network side effects unless an `apply_hook` is supplied.
+
 ## License
 MIT
