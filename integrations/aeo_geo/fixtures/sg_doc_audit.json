@@ -1,0 +1,14 @@
+{
+  "surface_id": "sg-doc-compliance-01",
+  "title": "Singapore Search & PDPA Compliance Scorecard",
+  "country": "sg",
+  "domain": "docs.example.sg",
+  "hasPrivacyPolicyLink": true,
+  "hasNoticeAtCollection": true,
+  "sellsOnlineServices": true,
+  "displaysGstInclusivePrices": true,
+  "dataProtection": {
+    "hasDesignatedDpo": true,
+    "dataBreachNotifyHours": 48
+  }
+}
