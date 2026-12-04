@@ -403,6 +403,11 @@ print(plan.service_name, cat.measure_adoption().golden_path_rate)
 Commits multi-leg minor-unit settlement batches via [`settlement-ledger-core`](https://github.com/itsoumya-d/settlement-ledger-core) (`AtomicBatchLedger`) over subprocess and validates the resulting `surface-karya` UI table envelope (`verify_output`, measured `129.5 ms`: `entry_count=2, trial_balance_net=0, verify_score=100`).
 Run: `python integrations/settlement-ledger-core/run_example.py --ledger-dir ../settlement-ledger-core` (requires a local checkout or installed `settlement-ledger-core` package).
 
+## Integration with aeo_geo
+
+Together, `surface-karya` and [`aeo_geo`](https://github.com/itsoumya-d/aeo_geo) evaluate document and search governance payloads against `aeo_geo` country rule packs over subprocess and verify the resulting Generative UI table scorecard (`verify_output`, measured `0 / 12 -> 12 / 12` verified cases across `pytest -v tests/test_aeo_geo_integration.py`, `7 / 7` passing).
+Run: `python integrations/aeo_geo/run_example.py --aeo-geo-dir ../aeo_geo` (limits: requires a local `aeo_geo` checkout containing `packs/<country>/rules.json`).
+
 ## Sharded Idempotent Transaction Reliability Guard
 
 `surface_karya.transaction_reliability` protects high-throughput transaction and entitlement handlers with deterministic SHA-256 shard placement (`route_shard`), idempotency key deduplication (`TransactionConflictError` on mismatched replay), per-shard token-bucket load shedding (`LoadShedError`), and a `CLOSED`/`OPEN`/`HALF_OPEN` circuit breaker (`CircuitOpenError`).
