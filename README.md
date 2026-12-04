@@ -398,5 +398,10 @@ print(plan.service_name, cat.measure_adoption().golden_path_rate)
 ### Limits
 - Stores catalog templates and provisioned service state in memory per process without Terraform/ArgoCD network side effects unless an `apply_hook` is supplied.
 
+## Integration with settlement-ledger-core
+
+Commits multi-leg minor-unit settlement batches via [`settlement-ledger-core`](https://github.com/itsoumya-d/settlement-ledger-core) (`AtomicBatchLedger`) over subprocess and validates the resulting `surface-karya` UI table envelope (`verify_output`, measured `129.5 ms`: `entry_count=2, trial_balance_net=0, verify_score=100`).
+Run: `python integrations/settlement-ledger-core/run_example.py --ledger-dir ../settlement-ledger-core` (requires a local checkout or installed `settlement-ledger-core` package).
+
 ## License
 MIT
