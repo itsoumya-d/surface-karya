@@ -1,0 +1,26 @@
+{
+  "surface_id": "settlement-batch-sg-001",
+  "title": "Singapore Atomic Settlement Batch Summary",
+  "country": "sg",
+  "batch_key": "batch-sg-20261204-01",
+  "replay": true,
+  "account_floors": {
+    "venue": -10000
+  },
+  "entries": [
+    {
+      "entry_key": "leg-trade-001",
+      "lines": [
+        {"account": "clearing", "delta_minor": 5000},
+        {"account": "venue", "delta_minor": -5000}
+      ]
+    },
+    {
+      "entry_key": "leg-fee-001",
+      "lines": [
+        {"account": "venue", "delta_minor": 150},
+        {"account": "fee_rev", "delta_minor": -150}
+      ]
+    }
+  ]
+}
