@@ -112,6 +112,18 @@ from .transaction_reliability import (
     evaluate_reliability_cases,
     route_shard,
 )
+from .tool_workflow_eval import (
+    EVAL_WORKFLOW_CASES,
+    ToolCallTrace,
+    ToolSchemaSpec,
+    ToolWorkflowEvaluator,
+    WorkflowEvalCase,
+    WorkflowEvalError,
+    WorkflowEvalReport,
+    WorkflowSuiteSummary,
+    evaluate_tool_workflow,
+    run_tool_workflow_eval,
+)
 
 __all__ = [
     "AgentEvaluationHarness",
@@ -194,12 +206,22 @@ __all__ = [
     "TransactionReliabilityError",
     "TransactionReliabilityGuard",
     "TransactionRequest",
+    "EVAL_WORKFLOW_CASES",
+    "ToolCallTrace",
+    "ToolSchemaSpec",
+    "ToolWorkflowEvaluator",
+    "WorkflowEvalCase",
+    "WorkflowEvalError",
+    "WorkflowEvalReport",
+    "WorkflowSuiteSummary",
     "evaluate_reliability_cases",
+    "evaluate_tool_workflow",
     "evaluate_solution_contract",
     "route_shard",
     "load_policy_config",
     "load_rubric",
     "repair_output",
     "run_resilient_session",
+    "run_tool_workflow_eval",
     "verify_output",
 ]
