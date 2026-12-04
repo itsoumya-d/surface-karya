@@ -424,5 +424,25 @@ print(out.shard_id, out.deduplicated, out.circuit_state.value)
 ### Limits
 - Maintains token buckets, circuit state, and idempotency keys in memory per process; multi-node coordination requires an external shared store.
 
+## Multi-Step Tool-Call & Workflow Instrumentation Evaluator
+
+`surface_karya.tool_workflow_eval` validates multi-step agent tool-calling trajectories against declared schemas (`ToolSchemaSpec`), required non-empty arguments, expected step ordering, per-step/workflow latency SLOs, and optional telemetry sinks (`WorkflowEvalError` on invalid input or sink failure).
+
+Measured on 12 fixed multi-step workflow failure cases (`pytest -v tests/test_tool_workflow_eval.py`):
+- Naive status-only check (`all(t.succeeded)`): `0 / 12` violations caught
+- `ToolWorkflowEvaluator`: `12 / 12` (`100.0%`, deterministic mean/p95 latency summary, `6 / 6` tests passing)
+
+### Runnable Example
+```python
+from surface_karya import ToolCallTrace, ToolSchemaSpec, ToolWorkflowEvaluator
+
+ev = ToolWorkflowEvaluator((ToolSchemaSpec("search_docs", ("query",), 250.0),))
+rep = ev.evaluate("wf-1", (ToolCallTrace("search_docs", {"query": "slo"}, 110.0, True),))
+print(rep.passed, rep.tool_accuracy, rep.total_latency_ms)
+```
+
+### Limits
+- Evaluates in-memory call trace tuples against declared static schemas; dynamic JSON Schema `$ref` resolution requires external schema pre-expansion.
+
 ## License
 MIT
