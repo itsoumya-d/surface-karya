@@ -99,6 +99,19 @@ from .verify_repair import (
     repair_output,
     verify_output,
 )
+from .transaction_reliability import (
+    CircuitOpenError,
+    CircuitState,
+    DispatchOutcome,
+    LoadShedError,
+    ReliabilityPolicy,
+    TransactionConflictError,
+    TransactionReliabilityError,
+    TransactionReliabilityGuard,
+    TransactionRequest,
+    evaluate_reliability_cases,
+    route_shard,
+)
 
 __all__ = [
     "AgentEvaluationHarness",
@@ -172,7 +185,18 @@ __all__ = [
     "WorkflowGovernanceError",
     "WorkflowPlan",
     "WorkflowStep",
+    "CircuitOpenError",
+    "CircuitState",
+    "DispatchOutcome",
+    "LoadShedError",
+    "ReliabilityPolicy",
+    "TransactionConflictError",
+    "TransactionReliabilityError",
+    "TransactionReliabilityGuard",
+    "TransactionRequest",
+    "evaluate_reliability_cases",
     "evaluate_solution_contract",
+    "route_shard",
     "load_policy_config",
     "load_rubric",
     "repair_output",

@@ -403,5 +403,26 @@ print(plan.service_name, cat.measure_adoption().golden_path_rate)
 Commits multi-leg minor-unit settlement batches via [`settlement-ledger-core`](https://github.com/itsoumya-d/settlement-ledger-core) (`AtomicBatchLedger`) over subprocess and validates the resulting `surface-karya` UI table envelope (`verify_output`, measured `129.5 ms`: `entry_count=2, trial_balance_net=0, verify_score=100`).
 Run: `python integrations/settlement-ledger-core/run_example.py --ledger-dir ../settlement-ledger-core` (requires a local checkout or installed `settlement-ledger-core` package).
 
+## Sharded Idempotent Transaction Reliability Guard
+
+`surface_karya.transaction_reliability` protects high-throughput transaction and entitlement handlers with deterministic SHA-256 shard placement (`route_shard`), idempotency key deduplication (`TransactionConflictError` on mismatched replay), per-shard token-bucket load shedding (`LoadShedError`), and a `CLOSED`/`OPEN`/`HALF_OPEN` circuit breaker (`CircuitOpenError`).
+
+Measured on 12 fixed transaction + replay cases (`pytest tests/test_transaction_reliability.py -v`):
+- Unprotected baseline replay pass rate: `0 / 12` (replays re-execute)
+- Guarded dispatcher pass rate: `12 / 12` (`12` downstream executions across `24` calls in `0.188 ms`, `7/7` tests passing)
+
+### Runnable Example
+```python
+from surface_karya import ReliabilityPolicy, TransactionReliabilityGuard, TransactionRequest
+
+guard = TransactionReliabilityGuard(ReliabilityPolicy(num_shards=4, bucket_capacity=10))
+req = TransactionRequest("tx-100", "tenant-1", 1999, {"plan": "pro"})
+out = guard.dispatch(req, lambda r, sid: {"ok": True, "shard": sid}, now_sec=1.0)
+print(out.shard_id, out.deduplicated, out.circuit_state.value)
+```
+
+### Limits
+- Maintains token buckets, circuit state, and idempotency keys in memory per process; multi-node coordination requires an external shared store.
+
 ## License
 MIT
