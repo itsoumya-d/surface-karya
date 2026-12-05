@@ -135,6 +135,21 @@ from .context_memory import (
     pack_context_window,
     run_context_memory_eval,
 )
+from .rule_check_eval import (
+    DEFAULT_RULE_PACK,
+    EVAL_RULE_CASES,
+    ReviewOutcome,
+    RuleCheckEvaluator,
+    RuleCheckResult,
+    RuleCitation,
+    RuleEvalCase,
+    RuleEvalSummary,
+    RuleEvaluationError,
+    RuleSpec,
+    SubmissionRecord,
+    evaluate_submission,
+    run_rule_eval_suite,
+)
 
 __all__ = [
     "AgentEvaluationHarness",
@@ -244,4 +259,17 @@ __all__ = [
     "MemoryItem",
     "pack_context_window",
     "run_context_memory_eval",
+    "DEFAULT_RULE_PACK",
+    "EVAL_RULE_CASES",
+    "ReviewOutcome",
+    "RuleCheckEvaluator",
+    "RuleCheckResult",
+    "RuleCitation",
+    "RuleEvalCase",
+    "RuleEvalSummary",
+    "RuleEvaluationError",
+    "RuleSpec",
+    "SubmissionRecord",
+    "evaluate_submission",
+    "run_rule_eval_suite",
 ]

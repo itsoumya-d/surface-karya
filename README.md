@@ -476,5 +476,30 @@ print(snap.used_tokens, [i.item_id for i in snap.selected_items])
 ### Limits
 - Ranks candidate memory turns by explicit scalar salience weights and token counts rather than embedding vector similarity or LLM summarization.
 
+## Declarative Jurisdiction Rule-Pack & Extraction Evaluator
+
+`surface_karya.rule_check_eval` lets engineers evaluate structured extraction submissions (`SubmissionRecord`) against declarative jurisdiction rule packs (`RuleSpec` with `source_ref` citations), routing low-confidence or near-boundary fields to `NEEDS_REVIEW` before automated approval (`RuleCheckEvaluator`, `evaluate_submission`, `run_rule_eval_suite`).
+
+Measured on 12 fixed multi-jurisdiction submission cases (`pytest -v tests/test_rule_check_eval.py`):
+- Naive un-gated threshold baseline: `6 / 12` (`0.5000`) — approves low-confidence and near-boundary extractions without review
+- `RuleCheckEvaluator`: `12 / 12` (`1.0000`) across `28` cited rule checks (`6 / 6` tests passing)
+
+### Runnable Example
+```python
+from surface_karya import DEFAULT_RULE_PACK, SubmissionRecord, evaluate_submission
+
+sub = SubmissionRecord(
+    "sub-1",
+    "US-CA",
+    {"lot_coverage_pct": 44.2, "height_m": 8.0, "zone_code": "R1"},
+    {"lot_coverage_pct": 0.91, "height_m": 0.91, "zone_code": 0.95},
+)
+res = evaluate_submission(sub, DEFAULT_RULE_PACK)
+print(res.decision.value, res.review_reasons, len(res.citations))
+```
+
+### Limits
+- Evaluates flat structured extraction fields and scalar confidences in memory against declarative rule packs rather than parsing raw CAD or geospatial polygon geometries.
+
 ## License
 MIT
