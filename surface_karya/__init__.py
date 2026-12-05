@@ -124,6 +124,17 @@ from .tool_workflow_eval import (
     evaluate_tool_workflow,
     run_tool_workflow_eval,
 )
+from .context_memory import (
+    EVAL_CONTEXT_MEMORY_CASES,
+    ContextMemoryCase,
+    ContextMemoryError,
+    ContextMemoryEvalSummary,
+    ContextMemoryManager,
+    ContextWindowSnapshot,
+    MemoryItem,
+    pack_context_window,
+    run_context_memory_eval,
+)
 
 __all__ = [
     "AgentEvaluationHarness",
@@ -224,4 +235,13 @@ __all__ = [
     "run_resilient_session",
     "run_tool_workflow_eval",
     "verify_output",
+    "EVAL_CONTEXT_MEMORY_CASES",
+    "ContextMemoryCase",
+    "ContextMemoryError",
+    "ContextMemoryEvalSummary",
+    "ContextMemoryManager",
+    "ContextWindowSnapshot",
+    "MemoryItem",
+    "pack_context_window",
+    "run_context_memory_eval",
 ]

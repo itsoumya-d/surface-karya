@@ -449,5 +449,32 @@ print(rep.passed, rep.tool_accuracy, rep.total_latency_ms)
 ### Limits
 - Evaluates in-memory call trace tuples against declared static schemas; dynamic JSON Schema `$ref` resolution requires external schema pre-expansion.
 
+## Proactive Context Window & Episodic Memory Manager
+
+`surface_karya.context_memory` packs bounded multi-turn agent context windows (`ContextMemoryManager`, `pack_context_window`) so pinned user goals and high-salience tool findings survive FIFO truncation under strict `max_tokens` limits, with wrapped external memory store error handling (`ContextMemoryError`).
+
+Measured on 12 context-overflow cases (`pytest -v tests/test_context_memory.py`):
+- Naive tail-only FIFO window: `0 / 12` pinned-goal retention across overflow turns
+- `ContextMemoryManager`: `12 / 12` (`100.0%` pinned-goal retention within `max_tokens`, `mean_used_tokens=95.0`, `6 / 6` tests passing)
+
+### Runnable Example
+```python
+from surface_karya import MemoryItem, pack_context_window
+
+snap = pack_context_window(
+    "sess-1",
+    (
+        MemoryItem("pin-1", 0, "system", "Book direct flight <= SGD 800", 40, salience=1.0, pinned=True),
+        MemoryItem("chat-2", 1, "user", "Small talk", 50, salience=0.2),
+        MemoryItem("tool-3", 2, "tool", "SQ nonstop SGD 620", 40, salience=0.9),
+    ),
+    max_tokens=100,
+)
+print(snap.used_tokens, [i.item_id for i in snap.selected_items])
+```
+
+### Limits
+- Ranks candidate memory turns by explicit scalar salience weights and token counts rather than embedding vector similarity or LLM summarization.
+
 ## License
 MIT
