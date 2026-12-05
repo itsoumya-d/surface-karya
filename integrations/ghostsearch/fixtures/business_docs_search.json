@@ -1,0 +1,70 @@
+{
+  "surface_id": "ghostsearch-ops-results",
+  "title": "Internal Operations Document Search",
+  "query": "quarterly gst reconciliation approval workflow",
+  "top_k": 3,
+  "documents": [
+    {
+      "id": "doc-gst-reconcile",
+      "title": "Quarterly GST Reconciliation & Ledger Approval Workflow",
+      "body": "Step-by-step finance automation guide for extracting invoice totals, checking NZD GST return schedules, and routing variances for approval before filing.",
+      "source_ref": "ops/finance/gst-reconciliation.md"
+    },
+    {
+      "id": "doc-crm-dedupe",
+      "title": "CRM Account Deduplication & Lead Routing Playbook",
+      "body": "Automated pipeline for normalizing inbound leads, merging duplicate contact records, scoring enterprise inquiries, and assigning sales owners.",
+      "source_ref": "ops/sales/crm-lead-routing.md"
+    },
+    {
+      "id": "doc-quote-intake",
+      "title": "Customer Quote Request Triage & Spec Extraction",
+      "body": "Workflow for parsing customer RFQ attachments, validating tolerances and material grades, and generating draft commercial quotes for review.",
+      "source_ref": "ops/quoting/rfq-triage.md"
+    },
+    {
+      "id": "doc-inventory-reorder",
+      "title": "Raw Material Reorder Alert & Supplier PO Automation",
+      "body": "Daily stock threshold monitor that triggers purchase order drafts when resin granules or packaging inventory drops below safety buffer levels.",
+      "source_ref": "ops/supply/inventory-reorder.md"
+    },
+    {
+      "id": "doc-sop-onboarding",
+      "title": "Non-Technical Staff AI Copilot Onboarding Handbook",
+      "body": "Plain-language training checklist helping operations staff adopt prompt templates, verify generated summaries, and escalate edge cases.",
+      "source_ref": "ops/training/staff-ai-handbook.md"
+    },
+    {
+      "id": "doc-dispatch-sla",
+      "title": "Freight Dispatch Carrier Tracking & Delay Escalation",
+      "body": "Webhook handler matching warehouse dispatch manifests against carrier tracking events and alerting customer service when transit delays exceed SLA.",
+      "source_ref": "ops/logistics/dispatch-sla.md"
+    },
+    {
+      "id": "doc-qa-defect-log",
+      "title": "Production Batch Quality Defect Triage & CAPA Log",
+      "body": "Standard operating procedure for logging dimensional inspection failures, tagging batch numbers, and routing corrective action sign-offs.",
+      "source_ref": "ops/quality/defect-capa-log.md"
+    },
+    {
+      "id": "doc-share-access",
+      "title": "Document Library Retention & Role Access Policy",
+      "body": "Governance policy defining document folder permissions, least-privilege workspace groups, retention schedules, and quarterly access audits.",
+      "source_ref": "ops/governance/library-access-policy.md"
+    }
+  ],
+  "judged_queries": [
+    {"query": "gst reconciliation return filing approval", "expected_doc_id": "doc-gst-reconcile"},
+    {"query": "duplicate contact lead routing sales owner", "expected_doc_id": "doc-crm-dedupe"},
+    {"query": "rfq attachment material grade draft quote", "expected_doc_id": "doc-quote-intake"},
+    {"query": "resin granules safety buffer purchase order", "expected_doc_id": "doc-inventory-reorder"},
+    {"query": "plain language staff training prompt templates", "expected_doc_id": "doc-sop-onboarding"},
+    {"query": "carrier tracking manifest transit delay webhook", "expected_doc_id": "doc-dispatch-sla"},
+    {"query": "dimensional inspection batch defect corrective action", "expected_doc_id": "doc-qa-defect-log"},
+    {"query": "least privilege folder permissions retention audit", "expected_doc_id": "doc-share-access"},
+    {"query": "invoice variance finance automation", "expected_doc_id": "doc-gst-reconcile"},
+    {"query": "enterprise inquiry scoring crm", "expected_doc_id": "doc-crm-dedupe"},
+    {"query": "packaging inventory reorder alert", "expected_doc_id": "doc-inventory-reorder"},
+    {"query": "customer service freight sla escalation", "expected_doc_id": "doc-dispatch-sla"}
+  ]
+}
