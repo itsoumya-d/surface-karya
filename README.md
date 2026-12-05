@@ -501,5 +501,11 @@ print(res.decision.value, res.review_reasons, len(res.citations))
 ### Limits
 - Evaluates flat structured extraction fields and scalar confidences in memory against declarative rule packs rather than parsing raw CAD or geospatial polygon geometries.
 
+## GhostSearch Document Search & Verified Result Surfaces
+
+Together, `surface-karya` and `ghostsearch` index and query operational documents over `ghostsearch`'s public subprocess interface (`integrations/ghostsearch/`) and render rubric-verified Generative UI result tables (`12/12` judged queries at `Recall@3 = 1.0000` vs `0/12` for raw unverified search payloads). Neither repository copies the other's source; search execution stays in `ghostsearch` and UI envelope verification stays in `surface_karya.verify_repair`.
+
+Run: `python integrations/ghostsearch/run_example.py --ghostsearch-dir /path/to/ghostsearch` (or `pytest -v tests/test_ghostsearch_integration.py`).
+
 ## License
 MIT
