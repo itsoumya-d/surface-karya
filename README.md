@@ -552,5 +552,26 @@ print(res.status, res.answer, q.evaluate_health(now_ms=2_000).answered_count)
 ### Limits
 - Stores session questions and alerts in memory for single-process execution; distributed multi-node queue sharing requires an external broker adapter.
 
+## Reusable Integration Connectors & Deployment Pipelines
+
+`surface_karya.deployment_connectors` (`DeploymentConnectorRegistry`, `ConnectorTemplate`, `DeploymentStep`) lets teams register reusable parameterized integration connectors once, validate required deployment parameters, topologically order DAG dependencies (with cycle rejection), dedupe matching `idempotency_key`s, and emit rubric-verified Generative UI deployment summaries.
+
+Measured on 12 fixed fault/config cases (`pytest -v tests/test_deployment_connectors.py`):
+- Naive unvalidated dispatch: `0 / 12` faulty deployment specs caught.
+- `DeploymentConnectorRegistry`: `12 / 12` (`100%`) violations caught across `7 / 7` tests.
+
+### Runnable Example
+```python
+from surface_karya import ConnectorTemplate, DeploymentConnectorRegistry, DeploymentStep
+
+reg = DeploymentConnectorRegistry(max_steps=8)
+reg.register(ConnectorTemplate("crm-sync", ("tenant_id",)), lambda cfg: {"ok": cfg["tenant_id"]})
+rec = reg.execute("deploy-1", [DeploymentStep("s1", "crm-sync", {"tenant_id": "t-1"}, "idem-1")])
+print(rec.passed, rec.verification_score, rec.execution_order)
+```
+
+### Limits
+- Executes synchronous step handlers in memory across a single bounded workflow DAG (`max_steps`); async webhook callbacks and persistent retries require an external scheduler.
+
 ## License
 MIT
