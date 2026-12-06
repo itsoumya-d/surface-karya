@@ -150,6 +150,17 @@ from .rule_check_eval import (
     evaluate_submission,
     run_rule_eval_suite,
 )
+from .session_question_queue import (
+    DispatchResult,
+    QuestionDispatchError,
+    QueueCapacityError,
+    SessionAlert,
+    SessionHealthReport,
+    SessionQuestion,
+    SessionQuestionQueue,
+    SessionQueueError,
+    TeamLane,
+)
 
 __all__ = [
     "AgentEvaluationHarness",
@@ -272,4 +283,13 @@ __all__ = [
     "SubmissionRecord",
     "evaluate_submission",
     "run_rule_eval_suite",
+    "DispatchResult",
+    "QuestionDispatchError",
+    "QueueCapacityError",
+    "SessionAlert",
+    "SessionHealthReport",
+    "SessionQuestion",
+    "SessionQuestionQueue",
+    "SessionQueueError",
+    "TeamLane",
 ]
