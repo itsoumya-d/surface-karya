@@ -161,6 +161,14 @@ from .session_question_queue import (
     SessionQueueError,
     TeamLane,
 )
+from .deployment_connectors import (
+    ConnectorTemplate,
+    DeploymentConnectorError,
+    DeploymentConnectorRegistry,
+    DeploymentReceipt,
+    DeploymentStep,
+    run_deployment_eval,
+)
 
 __all__ = [
     "AgentEvaluationHarness",
@@ -292,4 +300,10 @@ __all__ = [
     "SessionQuestionQueue",
     "SessionQueueError",
     "TeamLane",
+    "ConnectorTemplate",
+    "DeploymentConnectorError",
+    "DeploymentConnectorRegistry",
+    "DeploymentReceipt",
+    "DeploymentStep",
+    "run_deployment_eval",
 ]
