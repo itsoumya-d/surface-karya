@@ -27,9 +27,27 @@ metrics = monitor.evaluate_availability("api")
 print(f"Availability: {metrics.availability_percentage}%, Incident: {metrics.active_incident}")
 ```
 
+### Prometheus Exporter and Alert Rules
+
+`render_prometheus_text(monitor)` emits deterministic Prometheus text exposition — four series per endpoint, sorted by endpoint name: availability percentage, p99 latency (ms), total probes, and SLA target percentage, with label values escaped per the exposition spec. `evaluate_alerts(monitor, rules)` evaluates `PrometheusAlertRule(name, endpoint, metric, operator, threshold, severity)` entries against each endpoint's current metrics (`availability_percentage` or `p99_latency_ms`, operator `<` or `>`) and returns an `AlertInstance` per rule with its firing state. Invalid metrics, operators, thresholds or duplicate rule names raise `ValueError` saying what to use next; a rule for an unregistered endpoint raises the monitor's `KeyError`.
+
+Measured on a 2-endpoint fleet (api: 100/100 healthy; auth: 98/100): **8 samples exported, 3 rules evaluated, 2 firing** (auth availability 98.0 < 99 at SEV1, auth p99 900.0 > 250). See `tests/test_prometheus_exporter.py`.
+
+```python
+from surface_karya.availability_monitor import (
+    IncidentSeverity, PrometheusAlertRule, evaluate_alerts, render_prometheus_text,
+)
+
+print(render_prometheus_text(monitor))
+alerts = evaluate_alerts(monitor, [
+    PrometheusAlertRule("api-avail", "api", "availability_percentage", "<", 99.9, IncidentSeverity.SEV2),
+])
+print(alerts[0].firing)
+```
+
 ### Limits
-- Metrics are evaluated in-memory over sliding windows.
-- External emission requires Prometheus / CloudWatch exporters.
+- Metrics are evaluated in-memory over sliding windows, and the Prometheus text is generated in-process on demand.
+- Scrape endpoints, remote write, Alertmanager routing and recording rules are not covered yet.
 
 ## Model Training and Inference Pipeline (Quantization, Distillation, Acceleration)
 
