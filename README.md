@@ -507,5 +507,26 @@ Together, `surface-karya` and `ghostsearch` index and query operational document
 
 Run: `python integrations/ghostsearch/run_example.py --ghostsearch-dir /path/to/ghostsearch` (or `pytest -v tests/test_ghostsearch_integration.py`).
 
+## Bounded Session Question & Escalation Queue
+
+`surface_karya.session_question_queue` provides a bounded, FIFO clarifying-question queue (`SessionQuestionQueue`) across B2B, B2C, and Enabler session lanes with TTL expiration tracking, responder error isolation (failed dispatches never drop queued items), and actionable silence/deadline alerts (`SessionHealthReport`).
+
+Measured on 6 failure and invariant cases (`pytest -v tests/test_session_question_queue.py`):
+- Before: `0 / 6` tests passing (unimplemented)
+- After: `6 / 6` tests passing (normal dispatch, blank/malformed inputs, queue limit & TTL cutoffs, responder timeout + silent session alerts, and conservation property across random operations)
+
+### Runnable Example
+```python
+from surface_karya import SessionQuestion, SessionQuestionQueue, TeamLane
+
+q = SessionQuestionQueue(session_id="sess-demo", max_queue_size=4, silence_timeout_ms=5_000)
+q.enqueue(SessionQuestion("q-1", TeamLane.B2B, "partner", "What is the webhook retry SLA?", 1_000, 10_000))
+res = q.dispatch_next(responder=lambda item: f"ACK {item.question_id}", now_ms=1_500)
+print(res.status, res.answer, q.evaluate_health(now_ms=2_000).answered_count)
+```
+
+### Limits
+- Stores session questions and alerts in memory for single-process execution; distributed multi-node queue sharing requires an external broker adapter.
+
 ## License
 MIT
