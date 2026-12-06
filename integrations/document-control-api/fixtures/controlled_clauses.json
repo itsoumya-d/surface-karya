@@ -1,0 +1,62 @@
+{
+  "surface_id": "document-control-retrieval-results",
+  "title": "Controlled Clause & Compliance Retrieval Results",
+  "query": "72h personal data breach notification supervisory authority",
+  "top_k": 3,
+  "documents": [
+    {
+      "docId": "POL-GDPR-BREACH-01",
+      "title": "Incident & Personal Data Breach Notification Procedure",
+      "text": "Controllers must notify the supervisory authority without undue delay and within 72 hours of becoming aware of a personal data breach under GDPR Article 33."
+    },
+    {
+      "docId": "POL-AO147-TAX-02",
+      "title": "German Statutory Tax & Accounting Record Retention Schedule",
+      "text": "Books, inventories, and annual financial statements follow 10-year retention; booking vouchers require 8 years and commercial correspondence 6 years under AO section 147."
+    },
+    {
+      "docId": "POL-BDSG38-DPO-03",
+      "title": "Data Protection Officer Designation Policy (BDSG § 38)",
+      "text": "Private organizations with at least 20 staff permanently engaged in automated personal data processing or subject to a DPIA must designate a Data Protection Officer."
+    },
+    {
+      "docId": "POL-ENC-TLS-04",
+      "title": "Cryptographic Key Management, AES-256 & TLS 1.3 Standard",
+      "text": "All production databases and replication streams must enforce AES-256 encryption at rest, mutual TLS 1.3 in transit, and automated KMS key rotation."
+    },
+    {
+      "docId": "POL-SLA-FAILOVER-05",
+      "title": "High-Availability Replication Lag & Quorum Failover SLA",
+      "text": "Replica promotion is blocked unless replication lag stays below 2.0 seconds, uptime meets 99.95% SLA targets, and witness quorum consensus succeeds."
+    },
+    {
+      "docId": "POL-XFER-SCC-06",
+      "title": "EEA Cross-Border Transfer & Standard Contractual Clauses",
+      "text": "Restricted personal data transfers outside the EEA require an EU adequacy decision, Standard Contractual Clauses (SCC), or approved Binding Corporate Rules."
+    },
+    {
+      "docId": "POL-CHECKIN-AUDIT-07",
+      "title": "Document Check-Out Lock & Immutable SHA-256 Audit Trail",
+      "text": "Concurrent edits are blocked while checked out; every check-in writes an immutable version hash and actor audit event."
+    },
+    {
+      "docId": "POL-DILIGENCE-CITE-08",
+      "title": "Due Diligence Claim Citation & Human Review Queue Gate",
+      "text": "Automated clause extractions below confidence threshold or lacking verified character offsets route to human review before contract sign-off."
+    }
+  ],
+  "judged_queries": [
+    {"caseId": "q-01", "query": "72 hours breach supervisory authority gdpr", "expected_doc_id": "POL-GDPR-BREACH-01"},
+    {"caseId": "q-02", "query": "booking vouchers 8 years retention AO 147", "expected_doc_id": "POL-AO147-TAX-02"},
+    {"caseId": "q-03", "query": "20 staff automated processing DPO bdsg", "expected_doc_id": "POL-BDSG38-DPO-03"},
+    {"caseId": "q-04", "query": "AES-256 encryption TLS 1.3 key rotation", "expected_doc_id": "POL-ENC-TLS-04"},
+    {"caseId": "q-05", "query": "replica promotion quorum consensus uptime sla", "expected_doc_id": "POL-SLA-FAILOVER-05"},
+    {"caseId": "q-06", "query": "standard contractual clauses binding corporate rules eea", "expected_doc_id": "POL-XFER-SCC-06"},
+    {"caseId": "q-07", "query": "immutable version hash actor checkout lock", "expected_doc_id": "POL-CHECKIN-AUDIT-07"},
+    {"caseId": "q-08", "query": "citation human review confidence diligence", "expected_doc_id": "POL-DILIGENCE-CITE-08"},
+    {"caseId": "q-09", "query": "commercial correspondence 6 years financial statements", "expected_doc_id": "POL-AO147-TAX-02"},
+    {"caseId": "q-10", "query": "personal data breach article 33 notify", "expected_doc_id": "POL-GDPR-BREACH-01"},
+    {"caseId": "q-11", "query": "replication lag 2.0 seconds witness quorum", "expected_doc_id": "POL-SLA-FAILOVER-05"},
+    {"caseId": "q-12", "query": "adequacy decision restricted transfers", "expected_doc_id": "POL-XFER-SCC-06"}
+  ]
+}

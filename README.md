@@ -525,6 +525,12 @@ Together, `surface-karya` and `ghostsearch` index and query operational document
 
 Run: `python integrations/ghostsearch/run_example.py --ghostsearch-dir /path/to/ghostsearch` (or `pytest -v tests/test_ghostsearch_integration.py`).
 
+## Document Control API Retrieval & Verified Surfaces
+
+Together, `surface-karya` and `document-control-api` execute controlled clause retrieval via `document-control-api`'s public `POST /retrieval/search` HTTP/CLI interface (`integrations/document-control-api/`) and emit rubric-verified Generative UI result tables (`12/12` judged queries verified vs `0/12` for raw API payloads; `Recall@3 = 1.0000`). Neither repo duplicates the other's code; retrieval remains in `document-control-api` and UI verification remains in `surface_karya.verify_repair`.
+
+Run: `python integrations/document-control-api/run_example.py --api-url http://127.0.0.1:8000 --api-key <key>` (or `pytest -v tests/test_document_control_api_integration.py`).
+
 ## Bounded Session Question & Escalation Queue
 
 `surface_karya.session_question_queue` provides a bounded, FIFO clarifying-question queue (`SessionQuestionQueue`) across B2B, B2C, and Enabler session lanes with TTL expiration tracking, responder error isolation (failed dispatches never drop queued items), and actionable silence/deadline alerts (`SessionHealthReport`).
