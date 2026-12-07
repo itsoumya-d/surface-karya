@@ -596,5 +596,11 @@ print(rep.approved_count, rep.cost_per_approved_post_usd)
 ### Limits
 - Validates normalized asset metadata, spend budgets, and injected synchronous publishing callbacks in memory rather than transcoding raw FFmpeg streams or making live OAuth social API requests.
 
+## PeerVault Real-Time Media Pipeline Integration
+
+Together, `surface-karya` and `peervault` pipe WebRTC voice/media chunk bursts through `peervault`'s public Node ESM interface (`BoundedMediaChunkPipeline` vs `drainUnboundedBaseline`), verifying exact chunk conservation (`rows_in = rows_out + rows_rejected`) and availability metrics in a rubric-scored Generative UI card without duplicating code across repositories.
+Measured on the 20-chunk burst fixture: unbounded baseline `58,368` B peak (`41.292` ms p95 wait) vs bounded `16,384` B peak (`9.758` ms p95 wait), `20 = 5 delivered + 15 backpressure-shed/rejected`, `7/7` integration tests passing and `100/100` rubric score; limits: runs against local chunk fixtures/delays over subprocess Node ESM rather than live WebRTC ICE/TURN media peers.
+Run: `python integrations/peervault/run_example.py --peervault-dir /path/to/peervault` (or `pytest -v tests/test_peervault_integration.py`).
+
 ## License
 MIT

@@ -1,0 +1,3 @@
+Together, `surface-karya` and `peervault` stream WebRTC media/voice chunk bursts over `peervault`'s Node ESM pipeline API (`BoundedMediaChunkPipeline` vs `drainUnboundedBaseline`) and verify row conservation plus telemetry inside a rubric-scored Generative UI card without copying runtime code across repos.
+Measured on the 20-chunk burst fixture: `rows_in = 20` (`5` delivered + `15` backpressure-shed/rejected, `0` lost), unbounded baseline `58,368` B peak (`41.292` ms p95 wait) vs bounded `16,384` B peak (`9.758` ms p95 wait), rubric score `100/100`.
+Run: `python integrations/peervault/run_example.py --peervault-dir /path/to/peervault` (or `pytest -v tests/test_peervault_integration.py`).

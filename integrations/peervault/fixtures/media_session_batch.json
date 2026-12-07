@@ -1,0 +1,37 @@
+{
+  "surface_id": "peervault-voice-stream-1",
+  "title": "PeerVault Media Pipeline Telemetry",
+  "service_id": "peervault-media-gateway",
+  "service_url": "https://relay.internal/media",
+  "options": {
+    "maxBufferedBytes": 16384,
+    "highWaterBytes": 12288,
+    "lowWaterBytes": 4096,
+    "maxChunkBytes": 4096,
+    "overloadPolicy": "drop-oldest-non-keyframe",
+    "sinkTimeoutMs": 500,
+    "sinkDelayMs": 2.0
+  },
+  "chunks": [
+    {"sequence": 0, "kind": "audio", "keyframe": true, "ptsMs": 0, "durationMs": 20, "payloadBytes": 2048},
+    {"sequence": 1, "kind": "audio", "keyframe": false, "ptsMs": 20, "durationMs": 20, "payloadBytes": 2048},
+    {"sequence": 2, "kind": "audio", "keyframe": false, "ptsMs": 40, "durationMs": 20, "payloadBytes": 2048},
+    {"sequence": 3, "kind": "audio", "keyframe": false, "ptsMs": 60, "durationMs": 20, "payloadBytes": 2048},
+    {"sequence": 4, "kind": "video", "keyframe": true, "ptsMs": 80, "durationMs": 40, "payloadBytes": 4096},
+    {"sequence": 5, "kind": "video", "keyframe": false, "ptsMs": 120, "durationMs": 40, "payloadBytes": 4096},
+    {"sequence": 6, "kind": "video", "keyframe": false, "ptsMs": 160, "durationMs": 40, "payloadBytes": 4096},
+    {"sequence": 7, "kind": "video", "keyframe": false, "ptsMs": 200, "durationMs": 40, "payloadBytes": 4096},
+    {"sequence": 8, "kind": "audio", "keyframe": true, "ptsMs": 240, "durationMs": 20, "payloadBytes": 2048},
+    {"sequence": 9, "kind": "audio", "keyframe": false, "ptsMs": 260, "durationMs": 20, "payloadBytes": 2048},
+    {"sequence": 10, "kind": "audio", "keyframe": false, "ptsMs": 280, "durationMs": 20, "payloadBytes": 2048},
+    {"sequence": 11, "kind": "video", "keyframe": true, "ptsMs": 300, "durationMs": 40, "payloadBytes": 4096},
+    {"sequence": 12, "kind": "video", "keyframe": false, "ptsMs": 340, "durationMs": 40, "payloadBytes": 4096},
+    {"sequence": 13, "kind": "video", "keyframe": false, "ptsMs": 380, "durationMs": 40, "payloadBytes": 4096},
+    {"sequence": 14, "kind": "metadata", "keyframe": false, "ptsMs": 420, "durationMs": 20, "payloadBytes": 1024},
+    {"sequence": 15, "kind": "audio", "keyframe": false, "ptsMs": 440, "durationMs": 20, "payloadBytes": 2048},
+    {"sequence": 16, "kind": "video", "keyframe": true, "ptsMs": 460, "durationMs": 40, "payloadBytes": 4096},
+    {"sequence": 17, "kind": "video", "keyframe": false, "ptsMs": 500, "durationMs": 40, "payloadBytes": 4096},
+    {"sequence": 18, "kind": "audio", "keyframe": false, "ptsMs": 540, "durationMs": 20, "payloadBytes": 2048},
+    {"sequence": 19, "kind": "audio", "keyframe": true, "ptsMs": 560, "durationMs": 20, "payloadBytes": 2048}
+  ]
+}
