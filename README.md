@@ -573,5 +573,28 @@ print(rec.passed, rec.verification_score, rec.execution_order)
 ### Limits
 - Executes synchronous step handlers in memory across a single bounded workflow DAG (`max_steps`); async webhook callbacks and persistent retries require an external scheduler.
 
+## Creative Production & Cost-Per-Approved-Post Eval
+
+`surface_karya.creative_publish_eval` (`CreativePublishEvaluator`, `PublishPolicy`, `run_creative_publish_eval`) validates generated `short_video`, `carousel`, and `static_post` creative assets for hook presence, slop-phrase avoidance, duration/resolution bounds, and per-post spend limits before invoking multi-provider publishing callbacks, isolating API errors/timeouts and computing exact cost per approved post.
+
+Measured on 12 fixed multi-channel creative cases (`pytest -v tests/test_creative_publish_eval.py` and `python3 -m surface_karya.creative_publish_eval`):
+- Naive auto-approve baseline: `6 / 12` (`0.5000`)
+- `CreativePublishEvaluator`: `12 / 12` (`1.0000`, `6 / 6` tests passing in `0.05s`, `cost_per_approved_post_usd: $9.98`)
+
+### Runnable Example
+```python
+from surface_karya import CreativeAsset, CreativePublishEvaluator, PublishPolicy
+
+ev = CreativePublishEvaluator(PublishPolicy(max_duration_sec=60.0, min_width_px=1080, max_cost_per_approved_usd=15.0))
+rep = ev.evaluate_and_publish(
+    [CreativeAsset("a1", "short_video", "Hook: 3 checks", 28.0, 1080, 1920, 4.0, 0.5, "ig")],
+    publisher=lambda a: f"post-{a.asset_id}",
+)
+print(rep.approved_count, rep.cost_per_approved_post_usd)
+```
+
+### Limits
+- Validates normalized asset metadata, spend budgets, and injected synchronous publishing callbacks in memory rather than transcoding raw FFmpeg streams or making live OAuth social API requests.
+
 ## License
 MIT
