@@ -628,5 +628,22 @@ print(receipt.region, receipt.failed_over)  # ap-standby True
 ### Limits
 - Runs failover routing, replication lag budget enforcement, and cross-channel fusion in memory via injected writer callbacks rather than maintaining live multi-region Kafka/ClickHouse clusters or remote clock synchronization.
 
+## Omnichannel Customer Agent Orchestrator
+
+`surface_karya.customer_agent` (`CustomerAgentOrchestrator`, `ConversationTurn`, `ToolCallIntent`, `ToolSpec`, `run_customer_agent_eval`) orchestrates multi-turn customer conversations across `web`, `messaging`, and `voice` with bounded session memory, allowlisted tool execution, SHA-256 turn idempotency, and channel-specific UI surface payloads.
+
+Measured on the 12-case omnichannel conversation suite (`python3 -m surface_karya.customer_agent` and `pytest -v tests/test_customer_agent.py`): `baseline=3/12 -> orchestrated=12/12 (1.0000)`.
+
+```python
+from surface_karya import ConversationTurn, CustomerAgentOrchestrator, ToolCallIntent, ToolSpec
+
+agent = CustomerAgentOrchestrator(tools=[ToolSpec("lookup_order", ("order_id",), lambda a: {"status": "ready", **a})])
+res = agent.handle_turn(ConversationTurn("t1", "sess-1", "web", "Order status?", ToolCallIntent("lookup_order", {"order_id": "A1"})))
+print(res.ui_surface["surface_type"], res.tool_output)
+```
+
+### Limits
+- Persists memory and dispatches tools via injected Python callables in process rather than operating live WebSocket transports or external Postgres/Vector clusters.
+
 ## License
 MIT

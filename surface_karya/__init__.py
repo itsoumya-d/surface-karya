@@ -192,6 +192,17 @@ from .multi_region_observability import (
     RegionSink,
     run_multi_region_dr_eval,
 )
+from .customer_agent import (
+    AgentTurnResult,
+    ConversationEvalSummary,
+    ConversationTurn,
+    CustomerAgentError,
+    CustomerAgentOrchestrator,
+    MemoryRecord,
+    ToolCallIntent,
+    ToolSpec,
+    run_customer_agent_eval,
+)
 
 __all__ = [
     "AgentEvaluationHarness",
@@ -348,4 +359,13 @@ __all__ = [
     "ObservabilitySignal",
     "RegionSink",
     "run_multi_region_dr_eval",
+    "AgentTurnResult",
+    "ConversationEvalSummary",
+    "ConversationTurn",
+    "CustomerAgentError",
+    "CustomerAgentOrchestrator",
+    "MemoryRecord",
+    "ToolCallIntent",
+    "ToolSpec",
+    "run_customer_agent_eval",
 ]
