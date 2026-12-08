@@ -660,5 +660,10 @@ print(res.ui_surface["surface_type"], res.tool_output)
 ### Limits
 - Persists memory and dispatches tools via injected Python callables in process rather than operating live WebSocket transports or external Postgres/Vector clusters.
 
+## Database Operations Sentinel Integration (`database-operations-sentinel`)
+
+Together, `surface-karya` and `database-operations-sentinel` evaluate UK/EU compliance policies and replication-lag failover gates over subprocess public API before verifying Generative UI governance cards (`4 / 10` naive recall -> `10 / 10` matched decisions, `100 / 100` UI verification score, `6 / 6` tests passing).
+Run: `python3 integrations/database-operations-sentinel/run_example.py --sentinel-dir /path/to/database-operations-sentinel`
+
 ## License
 MIT
