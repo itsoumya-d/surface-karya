@@ -602,5 +602,31 @@ Together, `surface-karya` and `peervault` pipe WebRTC voice/media chunk bursts t
 Measured on the 20-chunk burst fixture: unbounded baseline `58,368` B peak (`41.292` ms p95 wait) vs bounded `16,384` B peak (`9.758` ms p95 wait), `20 = 5 delivered + 15 backpressure-shed/rejected`, `7/7` integration tests passing and `100/100` rubric score; limits: runs against local chunk fixtures/delays over subprocess Node ESM rather than live WebRTC ICE/TURN media peers.
 Run: `python integrations/peervault/run_example.py --peervault-dir /path/to/peervault` (or `pytest -v tests/test_peervault_integration.py`).
 
+## Multi-Region Observability Disaster Recovery
+
+`surface_karya.multi_region_observability` (`MultiRegionDrRouter`, `RegionSink`, `ObservabilitySignal`, `ChannelKind`, `run_multi_region_dr_eval`) adds priority-ordered multi-region failover with SHA-256 idempotent retry checkpointing for log/telemetry pipelines and corroborates incidents across `server_side`, `client_side`, and `user_feedback` detection channels.
+
+Measured on 12 fixed multi-region failover and multi-channel detection cases (`python3 -m surface_karya.multi_region_observability` and `pytest -v tests/test_multi_region_observability.py`):
+- Single-region unguarded baseline: `6 / 12`
+- `MultiRegionDrRouter`: `12 / 12` (`6 / 6` tests passing, zero duplicate writes across 200 randomized dispatch/retry steps)
+
+### Runnable Example
+```python
+from surface_karya import ChannelKind, MultiRegionDrRouter, ObservabilitySignal, RegionSink
+
+router = MultiRegionDrRouter([
+    RegionSink("sg-primary", priority=1, max_replication_lag_ms=250, observed_lag_ms=400),
+    RegionSink("ap-standby", priority=2, max_replication_lag_ms=250, observed_lag_ms=20),
+])
+receipt = router.dispatch_signal(
+    ObservabilitySignal("sig-1", ChannelKind.SERVER_SIDE, "feed-api", 0.9, 1000, {"code": 502}),
+    writer=lambda region, sig: f"{region}:{sig.signal_id}",
+)
+print(receipt.region, receipt.failed_over)  # ap-standby True
+```
+
+### Limits
+- Runs failover routing, replication lag budget enforcement, and cross-channel fusion in memory via injected writer callbacks rather than maintaining live multi-region Kafka/ClickHouse clusters or remote clock synchronization.
+
 ## License
 MIT

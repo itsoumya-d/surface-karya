@@ -181,6 +181,17 @@ from .creative_publish_eval import (
     PublishPolicy,
     run_creative_publish_eval,
 )
+from .multi_region_observability import (
+    AllRegionsUnavailableError,
+    ChannelKind,
+    DispatchReceipt,
+    IncidentRecallVerdict,
+    MultiRegionDrRouter,
+    ObservabilityDrError,
+    ObservabilitySignal,
+    RegionSink,
+    run_multi_region_dr_eval,
+)
 
 __all__ = [
     "AgentEvaluationHarness",
@@ -328,4 +339,13 @@ __all__ = [
     "PublishOutcome",
     "PublishPolicy",
     "run_creative_publish_eval",
+    "AllRegionsUnavailableError",
+    "ChannelKind",
+    "DispatchReceipt",
+    "IncidentRecallVerdict",
+    "MultiRegionDrRouter",
+    "ObservabilityDrError",
+    "ObservabilitySignal",
+    "RegionSink",
+    "run_multi_region_dr_eval",
 ]
