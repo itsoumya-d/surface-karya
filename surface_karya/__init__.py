@@ -203,6 +203,15 @@ from .customer_agent import (
     ToolSpec,
     run_customer_agent_eval,
 )
+from .delivery_gate import (
+    CustomerAuthContext,
+    DeliveryGateBenchmarkSummary,
+    DeliveryGateCheck,
+    DeliveryGateError,
+    DeliveryGateReceipt,
+    evaluate_delivery_gate,
+    run_delivery_gate_benchmark,
+)
 
 __all__ = [
     "AgentEvaluationHarness",
@@ -368,4 +377,11 @@ __all__ = [
     "ToolCallIntent",
     "ToolSpec",
     "run_customer_agent_eval",
+    "CustomerAuthContext",
+    "DeliveryGateBenchmarkSummary",
+    "DeliveryGateCheck",
+    "DeliveryGateError",
+    "DeliveryGateReceipt",
+    "evaluate_delivery_gate",
+    "run_delivery_gate_benchmark",
 ]

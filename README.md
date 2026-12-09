@@ -660,6 +660,21 @@ print(res.ui_surface["surface_type"], res.tool_output)
 ### Limits
 - Persists memory and dispatches tools via injected Python callables in process rather than operating live WebSocket transports or external Postgres/Vector clusters.
 
+## Customer Auth & Workflow CI Delivery Gate
+
+After this, engineers can enforce scoped customer auth, workflow CI probes, and Generative UI rubric verification in one pre-release call and benchmark gating accuracy from one command.
+
+`surface_karya/delivery_gate.py` validates tenant token expiry (`now_epoch_s <= token_expires_epoch_s`) and required scopes, runs injected CI/skill probes with timeout isolation (`fail_fast=True` raises `DeliveryGateError`), scores the output surface via `verify_output`, and returns `READY_TO_SHIP`, `BLOCKED_AUTH`, `BLOCKED_CI_GATE`, or `FAILED_SURFACE`.
+
+Measured on the 12-case delivery gate benchmark (`pytest -v tests/test_delivery_gate.py` -> `6/6` passing): `5/12 (0.4167)` probe-only baseline -> `12/12 (1.0)` full auth, CI probe, and UI verification gate.
+
+```bash
+python3 -c 'from surface_karya import run_delivery_gate_benchmark; b = run_delivery_gate_benchmark(); print(f"{b.baseline_passed}/{b.total_cases} ({b.baseline_accuracy}) -> {b.gated_passed}/{b.total_cases} ({b.gated_accuracy})")'
+```
+
+### Limits
+- Evaluates supplied `CustomerAuthContext` claims, synchronous Python probe callables, and surface payloads locally without running remote OAuth introspection endpoints or spawning remote CI runners directly.
+
 ## Database Operations Sentinel Integration (`database-operations-sentinel`)
 
 Together, `surface-karya` and `database-operations-sentinel` evaluate UK/EU compliance policies and replication-lag failover gates over subprocess public API before verifying Generative UI governance cards (`4 / 10` naive recall -> `10 / 10` matched decisions, `100 / 100` UI verification score, `6 / 6` tests passing).
