@@ -691,5 +691,26 @@ Measured locally (`pytest -v tests/test_agent_handoff_mcp.py` -> `6/6` passing, 
 ### Limits
 - Executes agent hops and MCP tools via injected Python callables in memory without remote JSON-RPC over stdio/SSE transport or external OAuth2 token introspection.
 
+## Portfolio Value Advisory & Alignment Engine (`surface_karya.value_advisory`)
+
+After this, account teams and engineers can map customer discovery briefs to verified portfolio capabilities, verify prototype Generative UI briefs, and track outcome-driven feedback weights with one command (`python3 -m surface_karya.value_advisory`).
+
+`ValueAdvisoryEngine` filters candidate capabilities by prerequisites, minimum timeline, and budget tier before scoring priority/KPI alignment, updating bounded continuous-learning weights (`record_outcome` in `[0.2, 2.5]`), and scoring the generated prototype UI card via `verify_output`.
+
+Measured locally (`pytest -v tests/test_value_advisory.py` -> `7/7` passing, and `python3 -m surface_karya.value_advisory`):
+- Naive keyword-matching baseline: **`6 / 12` (`0.5`)**
+- Constraint-gated `ValueAdvisoryEngine` with verified UI cards: **`12 / 12` (`1.0`)** (`100/100` UI verification score on sample card)
+
+```python
+from surface_karya import CapabilitySpec, DiscoveryBrief, ValueAdvisoryEngine
+
+engine = ValueAdvisoryEngine([CapabilitySpec("cap-ap-auto", "finance", "AP triage", ("invoice_automation",), {"cycle_time_pct": 35.0}, ("erp_api",), 21, ("mid", "enterprise"))])
+plan = engine.align_solution(DiscoveryBrief("acct-demo", ("invoice_automation",), ("manual",), ("erp_api",), 30, "mid", "cycle_time_pct"))
+print(plan.primary_capability_id, plan.surface_score, plan.passed)
+```
+
+### Limits
+- Evaluates structured discovery briefs and updates alignment weights in memory without calling external CRM APIs or live LLMs.
+
 ## License
 MIT

@@ -223,6 +223,16 @@ from .agent_handoff_mcp import (
     McpToolDescriptor,
     run_handoff_eval_benchmark,
 )
+from .value_advisory import (
+    AdvisoryRecommendation,
+    CapabilitySpec,
+    DiscoveryBrief,
+    ValueAdvisoryBenchmarkSummary,
+    ValueAdvisoryEngine,
+    ValueAdvisoryError,
+    ValueAlignmentPlan,
+    run_value_advisory_eval,
+)
 
 __all__ = [
     "AgentEvaluationHarness",
@@ -404,4 +414,12 @@ __all__ = [
     "HandoffTask",
     "McpToolDescriptor",
     "run_handoff_eval_benchmark",
+    "AdvisoryRecommendation",
+    "CapabilitySpec",
+    "DiscoveryBrief",
+    "ValueAdvisoryBenchmarkSummary",
+    "ValueAdvisoryEngine",
+    "ValueAdvisoryError",
+    "ValueAlignmentPlan",
+    "run_value_advisory_eval",
 ]
