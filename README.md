@@ -680,5 +680,16 @@ python3 -c 'from surface_karya import run_delivery_gate_benchmark; b = run_deliv
 Together, `surface-karya` and `database-operations-sentinel` evaluate UK/EU compliance policies and replication-lag failover gates over subprocess public API before verifying Generative UI governance cards (`4 / 10` naive recall -> `10 / 10` matched decisions, `100 / 100` UI verification score, `6 / 6` tests passing).
 Run: `python3 integrations/database-operations-sentinel/run_example.py --sentinel-dir /path/to/database-operations-sentinel`
 
+## MCP Tool-Contract & Multi-Agent Handoff Router (`surface_karya.agent_handoff_mcp`)
+
+`AgentHandoffRouter` enforces bounded agent-to-agent routing (`max_hops` and `A -> B -> A` cycle rejection), OAuth2 scope checks and required-argument schemas per `McpToolDescriptor`, and Surface Karya UI rubric scoring (`verify_output`) in one deterministic runtime.
+
+Measured locally (`pytest -v tests/test_agent_handoff_mcp.py` -> `6/6` passing, and `python3 -c 'from surface_karya import run_handoff_eval_benchmark; print(run_handoff_eval_benchmark())'`):
+- Unguarded pass-through baseline: **`5 / 12` (`0.4167`)**
+- Guarded `AgentHandoffRouter`: **`12 / 12` (`1.0000`)**
+
+### Limits
+- Executes agent hops and MCP tools via injected Python callables in memory without remote JSON-RPC over stdio/SSE transport or external OAuth2 token introspection.
+
 ## License
 MIT

@@ -212,6 +212,17 @@ from .delivery_gate import (
     evaluate_delivery_gate,
     run_delivery_gate_benchmark,
 )
+from .agent_handoff_mcp import (
+    AgentHandoffError,
+    AgentHandoffRouter,
+    AgentNode,
+    HandoffEvalSummary,
+    HandoffReceipt,
+    HandoffStepRecord,
+    HandoffTask,
+    McpToolDescriptor,
+    run_handoff_eval_benchmark,
+)
 
 __all__ = [
     "AgentEvaluationHarness",
@@ -384,4 +395,13 @@ __all__ = [
     "DeliveryGateReceipt",
     "evaluate_delivery_gate",
     "run_delivery_gate_benchmark",
+    "AgentHandoffError",
+    "AgentHandoffRouter",
+    "AgentNode",
+    "HandoffEvalSummary",
+    "HandoffReceipt",
+    "HandoffStepRecord",
+    "HandoffTask",
+    "McpToolDescriptor",
+    "run_handoff_eval_benchmark",
 ]
