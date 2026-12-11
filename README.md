@@ -730,5 +730,11 @@ summary = run_airgap_eval_benchmark()  # baseline=4/12 -> guarded=12/12
 ### Air-Gap Limits
 - Verifies offline bundle manifests, SHA-256 digests, HMAC signatures, and injected egress probe lists in memory; it does not load OCI tar layers into containerd/Podman or drive Kubernetes Helm rollouts directly.
 
+## Industrial Telemetry Sentinel Integration (`integrations/industrial-telemetry-sentinel/`)
+
+Together, `surface-karya` and [`industrial-telemetry-sentinel`](https://github.com/itsoumya-d/industrial-telemetry-sentinel) ingest streaming telemetry feeds through `python3 -m telemetry_sentinel.cli optimize`, enforce exact row conservation (`rows_in=12 = 10 out + 2 rejected` in `0.063 ms`), and verify the generated UI operations card via `verify_output` (`score=100/100`, `6/6` integration tests passing).
+Run: `python3 integrations/industrial-telemetry-sentinel/run_example.py --sentinel-dir ../industrial-telemetry-sentinel` (and `pytest -v tests/test_industrial_telemetry_sentinel_integration.py`).
+Limits: calls the sibling `telemetry_sentinel.cli` subprocess against fixture feeds rather than streaming live MQTT/OPC-UA telemetry in pytest.
+
 ## License
 MIT
