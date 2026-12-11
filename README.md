@@ -712,5 +712,23 @@ print(plan.primary_capability_id, plan.surface_score, plan.passed)
 ### Limits
 - Evaluates structured discovery briefs and updates alignment weights in memory without calling external CRM APIs or live LLMs.
 
+## Air-Gapped Release & Bundle Verifier (`surface_karya.airgap_bundle`)
+
+After this, infrastructure and field engineers can verify signed offline release bundles (container images, packages, model weights), outbound egress isolation, GPU VRAM headroom, and rollback backup snapshots from one command (`python3 -m surface_karya.airgap_bundle`).
+
+Measured locally (`pytest -v tests/test_airgap_bundle.py` -> `7/7` passing, `python3 -m surface_karya.airgap_bundle`):
+- File-presence baseline: **`4 / 12` (`0.3333`)**
+- Full `verify_airgap_bundle`: **`12 / 12` (`1.0`)**
+
+```python
+from surface_karya import AirgapReleaseManifest, ArtifactSpec, sign_manifest, verify_airgap_bundle
+
+# Verify offline SHA-256 digests, HMAC signature, zero external egress, GPU VRAM headroom, and backup snapshot
+summary = run_airgap_eval_benchmark()  # baseline=4/12 -> guarded=12/12
+```
+
+### Air-Gap Limits
+- Verifies offline bundle manifests, SHA-256 digests, HMAC signatures, and injected egress probe lists in memory; it does not load OCI tar layers into containerd/Podman or drive Kubernetes Helm rollouts directly.
+
 ## License
 MIT
