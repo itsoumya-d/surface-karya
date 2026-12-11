@@ -233,6 +233,16 @@ from .value_advisory import (
     ValueAlignmentPlan,
     run_value_advisory_eval,
 )
+from .airgap_bundle import (
+    AirgapEvalSummary,
+    AirgapReleaseManifest,
+    AirgapVerificationError,
+    AirgapVerificationReport,
+    ArtifactSpec,
+    run_airgap_eval_benchmark,
+    sign_manifest,
+    verify_airgap_bundle,
+)
 
 __all__ = [
     "AgentEvaluationHarness",
@@ -422,4 +432,12 @@ __all__ = [
     "ValueAdvisoryError",
     "ValueAlignmentPlan",
     "run_value_advisory_eval",
+    "AirgapEvalSummary",
+    "AirgapReleaseManifest",
+    "AirgapVerificationError",
+    "AirgapVerificationReport",
+    "ArtifactSpec",
+    "run_airgap_eval_benchmark",
+    "sign_manifest",
+    "verify_airgap_bundle",
 ]
