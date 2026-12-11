@@ -243,6 +243,20 @@ from .airgap_bundle import (
     sign_manifest,
     verify_airgap_bundle,
 )
+from .lineage_surface import (
+    ASSET_TYPES,
+    LINEAGE_MCP_TOOL,
+    LineageEdge,
+    LineageIssue,
+    LineageNode,
+    LineageReport,
+    LineageSpecError,
+    impact_analysis,
+    lineage_tool_call,
+    render_lineage_mermaid,
+    render_lineage_envelope,
+    validate_lineage_spec,
+)
 
 __all__ = [
     "AgentEvaluationHarness",
@@ -440,4 +454,16 @@ __all__ = [
     "run_airgap_eval_benchmark",
     "sign_manifest",
     "verify_airgap_bundle",
+    "ASSET_TYPES",
+    "LINEAGE_MCP_TOOL",
+    "LineageEdge",
+    "LineageIssue",
+    "LineageNode",
+    "LineageReport",
+    "LineageSpecError",
+    "impact_analysis",
+    "lineage_tool_call",
+    "render_lineage_mermaid",
+    "render_lineage_envelope",
+    "validate_lineage_spec",
 ]

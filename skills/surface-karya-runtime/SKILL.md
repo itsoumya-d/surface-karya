@@ -27,3 +27,7 @@ Use this skill whenever an AI coding agent (Claude Code, Codex, or Cursor) needs
 6. Validate pinned task runtime versions and deterministic environment hashes:
    `python3 -m surface_karya.cli check-task skills/surface-karya-runtime/fixtures/task_spec.json`
    Good result: exits `0` and prints deterministic `environment_hash` and `passed: true`.
+
+7. Validate an agent-emitted data-lineage graph, list what a change would break, and render it:
+   `python3 -m surface_karya.cli lineage-check skills/surface-karya-runtime/fixtures/lineage_graph.json --impact snowflake.raw.orders --mermaid`
+   Good result: exits `0` and prints `passed: true`, `layers`, `downstream_impact`, a `chart` `surface` with `ui_score` 100, and `mermaid` text; a cyclic or dangling graph exits `1` with coded `issues` and is never rendered.

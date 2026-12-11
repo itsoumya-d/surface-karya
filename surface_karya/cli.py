@@ -17,6 +17,7 @@ from .task_verifier import (
     ReproducibleTaskVerifier,
     TaskVerificationError,
 )
+from .lineage_surface import impact_analysis, render_lineage_mermaid, render_lineage_envelope, validate_lineage_spec
 from .verify_repair import load_rubric, repair_output, verify_output
 
 
@@ -112,6 +113,26 @@ def _cmd_check_task(args: argparse.Namespace) -> int:
     return 0 if outcome.passed else 1
 
 
+def _cmd_lineage_check(args: argparse.Namespace) -> int:
+    data = _read_json_dict(args.input_file)
+    report = validate_lineage_spec(data)
+    out: Dict[str, Any] = {
+        "passed": report.passed,
+        "issues": [asdict(i) for i in report.issues],
+        "layers": [list(layer) for layer in report.layers],
+    }
+    if report.passed:
+        envelope = render_lineage_envelope(report, str(data.get("surface_id") or "lineage"), str(data.get("title") or "Data lineage"))
+        out["surface"] = envelope
+        out["ui_score"] = verify_output(envelope).score
+        if args.impact:
+            out["downstream_impact"] = list(impact_analysis(report, args.impact))
+        if args.mermaid:
+            out["mermaid"] = render_lineage_mermaid(report)
+    _emit(out)
+    return 0 if report.passed else 1
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="python3 -m surface_karya.cli")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -131,6 +152,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_probe.add_argument("input_file")
     p_task = sub.add_parser("check-task", help="Validate pinned task environment and probes")
     p_task.add_argument("input_file")
+    p_lineage = sub.add_parser("lineage-check", help="Validate and render a data-lineage graph spec")
+    p_lineage.add_argument("input_file")
+    p_lineage.add_argument("--impact", default=None, help="Node id whose downstream assets to list")
+    p_lineage.add_argument("--mermaid", action="store_true", help="Include Mermaid flowchart text")
     return parser
 
 
@@ -142,6 +167,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         "repair": _cmd_repair,
         "probe-check": _cmd_probe_check,
         "check-task": _cmd_check_task,
+        "lineage-check": _cmd_lineage_check,
     }
     try:
         return handlers[args.command](args)
