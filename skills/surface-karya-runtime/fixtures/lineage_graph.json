@@ -1,0 +1,17 @@
+{
+  "surface_id": "lineage-revenue",
+  "title": "Revenue dashboard lineage",
+  "nodes": [
+    {"id": "snowflake.raw.orders", "type": "table", "name": "RAW.ORDERS", "owner": "data-eng", "tags": ["pii", "source"]},
+    {"id": "snowflake.raw.customers", "type": "table", "name": "RAW.CUSTOMERS", "owner": "data-eng", "tags": ["pii"]},
+    {"id": "dbt.stg_orders", "type": "view", "name": "stg_orders", "owner": "analytics-eng", "tags": []},
+    {"id": "dbt.fct_revenue", "type": "table", "name": "fct_revenue", "owner": "analytics-eng", "tags": ["certified"]},
+    {"id": "looker.revenue", "type": "dashboard", "name": "Revenue Overview", "owner": "finance-bi", "tags": ["exec"]}
+  ],
+  "edges": [
+    {"source": "snowflake.raw.orders", "target": "dbt.stg_orders", "process": "dbt run"},
+    {"source": "dbt.stg_orders", "target": "dbt.fct_revenue", "process": "dbt run"},
+    {"source": "snowflake.raw.customers", "target": "dbt.fct_revenue", "process": "dbt run"},
+    {"source": "dbt.fct_revenue", "target": "looker.revenue"}
+  ]
+}

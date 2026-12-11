@@ -730,5 +730,32 @@ summary = run_airgap_eval_benchmark()  # baseline=4/12 -> guarded=12/12
 ### Air-Gap Limits
 - Verifies offline bundle manifests, SHA-256 digests, HMAC signatures, and injected egress probe lists in memory; it does not load OCI tar layers into containerd/Podman or drive Kubernetes Helm rollouts directly.
 
+## Data Lineage & Metadata Asset Surface (`surface_karya.lineage_surface`)
+
+After this, an agent answering a data-catalog question ("where does this dashboard's number come from?", "what breaks if I change this table?") can emit a lineage graph spec and the runtime will check it before anyone sees it, then render it as a verified `chart` surface and as Mermaid text.
+
+The spec is `{"nodes": [{"id", "type", "name", "owner", "tags"}], "edges": [{"source", "target", "process"}]}`. `validate_lineage_spec` rejects graphs over 200 nodes or 500 edges before any traversal, then reports coded issues instead of guessing: `duplicate_node`, `invalid_node`, `unknown_asset_type` (allowed: `dataset`, `table`, `view`, `column`, `pipeline`, `model`, `dashboard`, `report`), `missing_owner`, `invalid_tags`, `invalid_edge`, `dangling_edge`, `self_loop`, `duplicate_edge`, and `cycle` (with the exact path, found by an iterative DFS so long chains cannot hit Python's recursion limit). A valid graph gets left-to-right topological `layers` for layout and `impact_analysis(report, node_id, "downstream" | "upstream")`. `render_lineage_envelope` and `render_lineage_mermaid` refuse invalid graphs with `LineageSpecError`; Mermaid output uses generated node aliases and escapes quotes, angle brackets and control characters in labels. `LINEAGE_MCP_TOOL` (`render_lineage_surface`, args `nodes` + `edges`, scope `mcp:read`) with `lineage_tool_call` as its handler plugs into `AgentHandoffRouter`.
+
+Measured locally (`pytest -v tests/test_lineage_surface.py` -> `15/15` passing): the 5-asset fixture renders at a **`100/100`** `verify_output` score, and cyclic, dangling and oversized graphs are blocked before rendering.
+
+```bash
+python3 -m surface_karya.cli lineage-check skills/surface-karya-runtime/fixtures/lineage_graph.json --impact snowflake.raw.orders --mermaid
+```
+
+```python
+from surface_karya import impact_analysis, render_lineage_envelope, validate_lineage_spec
+
+report = validate_lineage_spec({
+    "nodes": [{"id": "raw.orders", "type": "table", "name": "RAW.ORDERS", "owner": "data-eng", "tags": ["pii"]},
+              {"id": "bi.revenue", "type": "dashboard", "name": "Revenue", "owner": "finance-bi"}],
+    "edges": [{"source": "raw.orders", "target": "bi.revenue", "process": "dbt run"}],
+})
+print(report.passed, impact_analysis(report, "raw.orders"))  # True ('bi.revenue',)
+surface = render_lineage_envelope(report, "lineage-revenue", "Revenue lineage")
+```
+
+### Lineage Limits
+- Validates and renders one in-memory graph per call; it does not page through a live catalog API or expand column-level lineage on demand, so large estates must be filtered before they reach the 200-node / 500-edge limit.
+
 ## License
 MIT
