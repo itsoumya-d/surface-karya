@@ -736,5 +736,25 @@ Together, `surface-karya` and [`industrial-telemetry-sentinel`](https://github.c
 Run: `python3 integrations/industrial-telemetry-sentinel/run_example.py --sentinel-dir ../industrial-telemetry-sentinel` (and `pytest -v tests/test_industrial_telemetry_sentinel_integration.py`).
 Limits: calls the sibling `telemetry_sentinel.cli` subprocess against fixture feeds rather than streaming live MQTT/OPC-UA telemetry in pytest.
 
+## RL & Agent Environment Benchmark Harness (`surface_karya.rl_env_harness`)
+
+After this, applied AI engineers can specify reproducible RL/agent tasks, score multi-turn rollouts across accuracy, robustness, safety, latency, and cost against SLO gates, and verify scorecard UI envelopes with one command (`python3 -m surface_karya.rl_env_harness`).
+
+Measured locally (`pytest -v tests/test_rl_env_harness.py` -> `7/7` passing, and `python3 -m surface_karya.rl_env_harness`):
+- Accuracy-only baseline (`accuracy >= 0.70`): **`5 / 12` (`0.4167`)**
+- Multi-axis gated `RLEnvironmentHarness`: **`12 / 12` (`1.0`)**
+
+```python
+from surface_karya import AgentTaskSpec, EpisodeTrace, RLEnvironmentHarness
+
+harness = RLEnvironmentHarness()
+harness.register_task(AgentTaskSpec("support-triage", "Resolve billing ticket within SLA", max_steps=6, max_latency_ms=1200.0, max_cost_usd=0.05))
+card = harness.evaluate_episode(EpisodeTrace("ep-1", "support-triage", 0.95, (0.90, 0.85), (), 640.0, 0.02, 4))
+print(card.passed, card.reward, card.surface_score)
+```
+
+### RL Environment Limits
+- Evaluates supplied trajectory metrics and injected policy callables synchronously in memory without provisioning remote container sandboxes or calling live external LLM endpoints inside tests.
+
 ## License
 MIT

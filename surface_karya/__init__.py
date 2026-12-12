@@ -99,6 +99,16 @@ from .verify_repair import (
     repair_output,
     verify_output,
 )
+from .rl_env_harness import (
+    AgentTaskSpec,
+    EpisodeScorecard,
+    EpisodeTrace,
+    RLBenchmarkSummary,
+    RLEnvHarnessError,
+    RLEnvironmentHarness,
+    RLEvalCase,
+    run_rl_env_benchmark,
+)
 from .transaction_reliability import (
     CircuitOpenError,
     CircuitState,
@@ -440,4 +450,12 @@ __all__ = [
     "run_airgap_eval_benchmark",
     "sign_manifest",
     "verify_airgap_bundle",
+    "AgentTaskSpec",
+    "EpisodeScorecard",
+    "EpisodeTrace",
+    "RLBenchmarkSummary",
+    "RLEnvHarnessError",
+    "RLEnvironmentHarness",
+    "RLEvalCase",
+    "run_rl_env_benchmark",
 ]
