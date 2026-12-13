@@ -109,6 +109,16 @@ from .rl_env_harness import (
     RLEvalCase,
     run_rl_env_benchmark,
 )
+from .campaign_catalog_guard import (
+    CampaignBenchmarkSummary,
+    CampaignCatalogError,
+    CampaignCatalogGuard,
+    CampaignOrderRequest,
+    CatalogSku,
+    CustomerConsent,
+    DispatchVerdict,
+    run_campaign_catalog_benchmark,
+)
 from .transaction_reliability import (
     CircuitOpenError,
     CircuitState,
@@ -458,4 +468,12 @@ __all__ = [
     "RLEnvironmentHarness",
     "RLEvalCase",
     "run_rl_env_benchmark",
+    "CampaignBenchmarkSummary",
+    "CampaignCatalogError",
+    "CampaignCatalogGuard",
+    "CampaignOrderRequest",
+    "CatalogSku",
+    "CustomerConsent",
+    "DispatchVerdict",
+    "run_campaign_catalog_benchmark",
 ]

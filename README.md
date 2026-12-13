@@ -756,5 +756,25 @@ print(card.passed, card.reward, card.surface_score)
 ### RL Environment Limits
 - Evaluates supplied trajectory metrics and injected policy callables synchronously in memory without provisioning remote container sandboxes or calling live external LLM endpoints inside tests.
 
+## Campaign & Catalog Order Dispatch Guard (`surface_karya.campaign_catalog_guard`)
+
+After this, engineers shipping ecommerce messaging and catalog order automation can verify integer-cent prices, non-negative stock reservations, idempotent dispatch keys, quiet-hour consent gates, and UI confirmation cards with one command (`python3 -m surface_karya.campaign_catalog_guard`).
+
+Measured locally (`pytest -v tests/test_campaign_catalog_guard.py` -> `7/7` passing, and `python3 -m surface_karya.campaign_catalog_guard`):
+- Stateless stock-only check: **`3 / 12` (`0.25`)**
+- Multi-gate `CampaignCatalogGuard`: **`12 / 12` (`1.0`)**
+
+```python
+from surface_karya import CampaignCatalogGuard, CampaignOrderRequest, CatalogSku, CustomerConsent
+
+g = CampaignCatalogGuard()
+g.upsert_sku(CatalogSku("sku-1", price_cents=2500, stock_on_hand=3, title="Tee"))
+v = g.reserve_and_dispatch(CampaignOrderRequest("d-1", "c-1", "email", "sku-1", 1, 2500), CustomerConsent("c-1", ("email",), local_hour=12))
+print(v.accepted, v.total_cents, v.remaining_stock, v.surface_score)
+```
+
+### Campaign Guard Limits
+- Stores SKUs and dispatch keys in memory with synchronous `send_fn` callbacks; distributed multi-worker locking belongs in the backing relational order database.
+
 ## License
 MIT
