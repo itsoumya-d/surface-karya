@@ -1,0 +1,33 @@
+{
+  "cases": [
+    {
+      "case_id": "valid-idempotent-order",
+      "product": {"sku": "SKU-OP-1", "name": "Ops Console Seat", "price_cents": 2500, "stock": 5},
+      "orders": [
+        {"order_id": "PO-9001", "qty": 2, "unit_price_cents": 2500},
+        {"order_id": "PO-9001", "qty": 2, "unit_price_cents": 2500}
+      ],
+      "reconcile_erp": [{"sku": "SKU-OP-1", "stock": 3}],
+      "expected_exit": 0
+    },
+    {
+      "case_id": "oversold-concurrent-cap",
+      "product": {"sku": "SKU-OP-2", "name": "Warehouse Scanner", "price_cents": 4000, "stock": 1},
+      "orders": [
+        {"order_id": "PO-9002", "qty": 1, "unit_price_cents": 4000},
+        {"order_id": "PO-9003", "qty": 1, "unit_price_cents": 4000}
+      ],
+      "reconcile_erp": [{"sku": "SKU-OP-2", "stock": 0}],
+      "expected_exit": 2
+    },
+    {
+      "case_id": "clean-card-erp-discrepancy",
+      "product": {"sku": "SKU-OP-3", "name": "Catalog Sync SKU", "price_cents": 1500, "stock": 10},
+      "orders": [
+        {"order_id": "PO-9004", "qty": 1, "unit_price_cents": 1500}
+      ],
+      "reconcile_erp": [{"sku": "SKU-OP-3", "stock": 7}],
+      "expected_exit": 2
+    }
+  ]
+}
