@@ -776,5 +776,9 @@ print(v.accepted, v.total_cents, v.remaining_stock, v.surface_score)
 ### Campaign Guard Limits
 - Stores SKUs and dispatch keys in memory with synchronous `send_fn` callbacks; distributed multi-worker locking belongs in the backing relational order database.
 
+## Commerce-ERP Sync Integration (`integrations/commerce-erp-sync/`)
+Together, `surface-karya` and `itsoumya-d/commerce-erp-sync` gate order automation across integer-cent REST endpoints (`GET /health`, `POST /products/sync`, `POST /orders`, `POST /reconcile`) and human-approval UI card checks (`verify_output`).
+Run: `python3 integrations/commerce-erp-sync/run_example.py --commerce-url http://127.0.0.1:8000` (measured before -> after on `order_cases.json`: UI-only `1 / 3 -> 3 / 3`, `6 / 6` tests passing in `tests/test_commerce_erp_sync_integration.py`).
+
 ## License
 MIT
