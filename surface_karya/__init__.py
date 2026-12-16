@@ -263,6 +263,18 @@ from .airgap_bundle import (
     sign_manifest,
     verify_airgap_bundle,
 )
+from .multimodal_risk_agent import (
+    AgentMemoryItem,
+    AgentRiskDecision,
+    AgentRiskEvalError,
+    AgentRiskPolicy,
+    KnowledgeBaseProbe,
+    MultimodalEvalSummary,
+    MultimodalPerception,
+    MultimodalRiskAgent,
+    RiskActionRequest,
+    run_multimodal_risk_eval,
+)
 
 __all__ = [
     "AgentEvaluationHarness",
@@ -476,4 +488,14 @@ __all__ = [
     "CustomerConsent",
     "DispatchVerdict",
     "run_campaign_catalog_benchmark",
+    "AgentMemoryItem",
+    "AgentRiskDecision",
+    "AgentRiskEvalError",
+    "AgentRiskPolicy",
+    "KnowledgeBaseProbe",
+    "MultimodalEvalSummary",
+    "MultimodalPerception",
+    "MultimodalRiskAgent",
+    "RiskActionRequest",
+    "run_multimodal_risk_eval",
 ]
