@@ -780,5 +780,25 @@ print(v.accepted, v.total_cents, v.remaining_stock, v.surface_score)
 Together, `surface-karya` and `itsoumya-d/commerce-erp-sync` gate order automation across integer-cent REST endpoints (`GET /health`, `POST /products/sync`, `POST /orders`, `POST /reconcile`) and human-approval UI card checks (`verify_output`).
 Run: `python3 integrations/commerce-erp-sync/run_example.py --commerce-url http://127.0.0.1:8000` (measured before -> after on `order_cases.json`: UI-only `1 / 3 -> 3 / 3`, `6 / 6` tests passing in `tests/test_commerce_erp_sync_integration.py`).
 
+## Multimodal Risk-Control Agent Runtime (`surface_karya.multimodal_risk_agent`)
+
+After this, applied AI engineers can plan multimodal agent tasks, retrieve bounded knowledge-base context, gate e-commerce risk-control tool actions, and measure fixed 12-case eval scores with one command (`python3 -m surface_karya.multimodal_risk_agent`).
+
+Measured locally (`pytest -v tests/test_multimodal_risk_agent.py` -> `6/6` passing, and `python3 -m surface_karya.multimodal_risk_agent`):
+- Naive threshold-only baseline (`computed_risk <= 0.45`): **`5 / 12`**
+- Guarded `MultimodalRiskAgent` (perception + OCR + bounded KB + prompt-injection/tool allowlist + integer-cent cap + `verify_output`): **`12 / 12` (`memory_bounded: true`)**
+
+```python
+from surface_karya import AgentMemoryItem, MultimodalPerception, MultimodalRiskAgent, RiskActionRequest
+
+agent = MultimodalRiskAgent()
+agent.add_memory(AgentMemoryItem("kb-1", "Verified damage evidence rule", relevance=0.92))
+res = agent.evaluate_action(RiskActionRequest("r-1", "Approve damaged parcel label", "issue_replacement_label", 2400, MultimodalPerception(0.91, 0.88, True), 0.22))
+print(res.decision, res.kb_hits, res.surface_score)
+```
+
+### Multimodal Agent Limits
+- Runs deterministic offline multimodal feature checks and injected `KnowledgeBaseProbe` callbacks in memory rather than invoking remote VLMs or vector database services directly during unit tests.
+
 ## License
 MIT
