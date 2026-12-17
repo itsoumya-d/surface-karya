@@ -275,6 +275,15 @@ from .multimodal_risk_agent import (
     RiskActionRequest,
     run_multimodal_risk_eval,
 )
+from .logistics_automation import (
+    AutomationOutcome,
+    AutomationPolicy,
+    LogisticsAutomationError,
+    LogisticsBenchmarkCase,
+    WarehouseSignalGuard,
+    WarehouseTelemetryEvent,
+    run_logistics_automation_eval,
+)
 
 __all__ = [
     "AgentEvaluationHarness",
@@ -498,4 +507,11 @@ __all__ = [
     "MultimodalRiskAgent",
     "RiskActionRequest",
     "run_multimodal_risk_eval",
+    "AutomationOutcome",
+    "AutomationPolicy",
+    "LogisticsAutomationError",
+    "LogisticsBenchmarkCase",
+    "WarehouseSignalGuard",
+    "WarehouseTelemetryEvent",
+    "run_logistics_automation_eval",
 ]

@@ -800,5 +800,24 @@ print(res.decision, res.kb_hits, res.surface_score)
 ### Multimodal Agent Limits
 - Runs deterministic offline multimodal feature checks and injected `KnowledgeBaseProbe` callbacks in memory rather than invoking remote VLMs or vector database services directly during unit tests.
 
+## Warehouse Signal & Fulfillment Automation Guard (`surface_karya.logistics_automation`)
+
+After this, operations engineers can verify warehouse/carrier telemetry against silent scanners, stale/late events, garbage readings, bounded queue limits, and secret-redacted dispatch failures with one command (`python3 -m surface_karya.logistics_automation`).
+
+Measured locally (`pytest -v tests/test_logistics_automation.py` -> `6/6` passing, and `python3 -m surface_karya.logistics_automation`):
+- Non-empty payload baseline: **`4 / 12`** cases handled cleanly
+- `WarehouseSignalGuard`: **`12 / 12`** (`8 / 8` silent, late, garbage, and queue-overflow failures handled with actionable operator alerts)
+
+```python
+from surface_karya.logistics_automation import AutomationPolicy, WarehouseSignalGuard, WarehouseTelemetryEvent
+
+guard = WarehouseSignalGuard(AutomationPolicy(max_silence_sec=300, max_staleness_sec=120, max_queue_size=4))
+res = guard.process_event(WarehouseTelemetryEvent("ev-1", "WH-1", "SHP-1", 9990, 9995, 1500, 2, "SKU-1"), now_sec=10_000)
+print(res.status, res.alert_code, res.queue_depth, res.surface_score)
+```
+
+### Warehouse Signal Guard Limits
+- Validates normalized telemetry contracts and bounded in-memory queues synchronously with injected dispatcher callbacks rather than polling live AWS SQS/carrier webhook brokers during tests.
+
 ## License
 MIT
