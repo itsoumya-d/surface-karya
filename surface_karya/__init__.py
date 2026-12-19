@@ -515,3 +515,22 @@ __all__ = [
     "WarehouseTelemetryEvent",
     "run_logistics_automation_eval",
 ]
+
+from .shared_context_hub import (  # noqa: E402
+    ActionReceipt,
+    ContextHubError,
+    ContextVersionConflictError,
+    EntityContext,
+    SharedContextHub,
+    SurfaceAction,
+    evaluate_shared_context_suite,
+)
+__all__.extend([
+    "ActionReceipt",
+    "ContextHubError",
+    "ContextVersionConflictError",
+    "EntityContext",
+    "SharedContextHub",
+    "SurfaceAction",
+    "evaluate_shared_context_suite",
+])
