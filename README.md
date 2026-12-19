@@ -441,6 +441,16 @@ Run: `python integrations/settlement-ledger-core/run_example.py --ledger-dir ../
 Together, `surface-karya` and [`aeo_geo`](https://github.com/itsoumya-d/aeo_geo) evaluate document and search governance payloads against `aeo_geo` country rule packs over subprocess and verify the resulting Generative UI table scorecard (`verify_output`, measured `0 / 12 -> 12 / 12` verified cases across `pytest -v tests/test_aeo_geo_integration.py`, `7 / 7` passing).
 Run: `python integrations/aeo_geo/run_example.py --aeo-geo-dir ../aeo_geo` (limits: requires a local `aeo_geo` checkout containing `packs/<country>/rules.json`).
 
+## Shared Multi-Surface Entity Context Hub (`surface_karya/shared_context_hub.py`)
+
+Allows voice agents (`voice_agent`), customer chat (`customer_chat`), and operator web UIs (`operator_ui`) to read and mutate one tenant-scoped entity context with optimistic concurrency, idempotency, per-surface write scopes, and SHA-256 hash-chained audit logging.
+
+Measured with `python -m surface_karya.shared_context_hub` and `pytest -v tests/test_shared_context_hub.py`:
+- Before (unguarded dict store): `3 / 12` multi-surface checks passed
+- After (`SharedContextHub`): **`12 / 12`** checks passed (`7 / 7` tests passing)
+
+Limits: in-memory single-process storage without persistent PostgreSQL/Redis locking or external SSO verification.
+
 ## Integration with llm-control-plane
 
 Together, `surface-karya` and [`llm-control-plane`](https://github.com/itsoumya-d/llm-control-plane) gate model-gateway output envelopes through `llm_control_plane.cli` (`verify` and dry-run `repair`) over subprocess and validate the resulting `surface-karya` UI card (`verify_output`).
