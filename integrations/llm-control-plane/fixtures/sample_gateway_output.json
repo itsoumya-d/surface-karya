@@ -1,0 +1,15 @@
+{
+  "text": "Quarterly lease summary approved with zero compliance gaps.",
+  "provider": "openai",
+  "model": "gpt-4o-mini",
+  "trace_id": "tr-lease-001",
+  "usage": {
+    "prompt_tokens": 120,
+    "completion_tokens": 18,
+    "total_tokens": 138
+  },
+  "cost_usd": 0.0021,
+  "latency_ms": 142.5,
+  "audit_seq": 42,
+  "redactions": {}
+}

@@ -1,0 +1,13 @@
+{
+  "text": "Summary ready for review.",
+  "provider": "anthropic",
+  "model": "claude-3-5-sonnet",
+  "trace_id": "  tr-dirty-002  ",
+  "usage": {
+    "prompt_tokens": -5,
+    "completion_tokens": -2,
+    "total_tokens": 99
+  },
+  "cost_usd": -0.01,
+  "latency_ms": -12.0
+}
