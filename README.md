@@ -441,6 +441,11 @@ Run: `python integrations/settlement-ledger-core/run_example.py --ledger-dir ../
 Together, `surface-karya` and [`aeo_geo`](https://github.com/itsoumya-d/aeo_geo) evaluate document and search governance payloads against `aeo_geo` country rule packs over subprocess and verify the resulting Generative UI table scorecard (`verify_output`, measured `0 / 12 -> 12 / 12` verified cases across `pytest -v tests/test_aeo_geo_integration.py`, `7 / 7` passing).
 Run: `python integrations/aeo_geo/run_example.py --aeo-geo-dir ../aeo_geo` (limits: requires a local `aeo_geo` checkout containing `packs/<country>/rules.json`).
 
+## Integration with llm-control-plane
+
+Together, `surface-karya` and [`llm-control-plane`](https://github.com/itsoumya-d/llm-control-plane) gate model-gateway output envelopes through `llm_control_plane.cli` (`verify` and dry-run `repair`) over subprocess and validate the resulting `surface-karya` UI card (`verify_output`).
+Run: `python integrations/llm-control-plane/run_example.py --control-plane-dir ../llm-control-plane` (requires a local `llm-control-plane` checkout or installed package; dry-run repair never modifies files on disk).
+
 ## Sharded Idempotent Transaction Reliability Guard
 
 `surface_karya.transaction_reliability` protects high-throughput transaction and entitlement handlers with deterministic SHA-256 shard placement (`route_shard`), idempotency key deduplication (`TransactionConflictError` on mismatched replay), per-shard token-bucket load shedding (`LoadShedError`), and a `CLOSED`/`OPEN`/`HALF_OPEN` circuit breaker (`CircuitOpenError`).
