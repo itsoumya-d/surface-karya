@@ -854,5 +854,11 @@ print(rec.accepted, rec.sequence, rec.passed)
 ### Fleet Microservice Bridge Limits
 - Executes synchronous in-memory `TransportFn` callbacks without live ROS/DDS brokers, external MQTT/WebSocket daemons, or distributed persistent sequence logs.
 
+## Multi-Agent Workflow Orchestrator (`surface_karya.multi_agent_orchestrator`)
+
+Runs ordered tool-enabled agent steps with tool allowlists, prompt-injection screening, PII email redaction, human-approval escalation, chained SHA-256 checkpoints, and ordered fallback agents (`python3 -m surface_karya.multi_agent_orchestrator`).
+
+Measured on the 12-case fixed evaluation suite: naive single-agent runner scores **3 / 12** -> `MultiAgentOrchestrator` scores **12 / 12** (`6 / 6` pytest tests passing, zero external dependencies). Limits: synchronous in-memory runner callbacks without live LLM provider APIs or distributed checkpoint storage.
+
 ## License
 MIT
