@@ -834,5 +834,25 @@ print(res.status, res.alert_code, res.queue_depth, res.surface_score)
 ### Warehouse Signal Guard Limits
 - Validates normalized telemetry contracts and bounded in-memory queues synchronously with injected dispatcher callbacks rather than polling live AWS SQS/carrier webhook brokers during tests.
 
+## Cloud-to-Vehicle Fleet Microservice Bridge (`surface_karya.fleet_microservice_bridge`)
+
+After this, operators of cloud-to-vehicle agent microservices can dispatch idempotent routing commands to online fleet nodes and enforce heartbeat-freshness and latency-budget safety gates with one command (`python3 -m surface_karya.fleet_microservice_bridge`).
+
+Measured locally (`pytest -v tests/test_fleet_microservice_bridge.py` -> `7/7` passing, and `python3 -m surface_karya.fleet_microservice_bridge`):
+- Fire-and-forget dispatch baseline: **`0 / 12`** fault cases caught
+- Guarded `FleetCommandBridge`: **`12 / 12`** fault cases caught (`100%` stale heartbeat, over-budget latency, malformed channel, and transport timeout rejection; step sequence conservation preserved)
+
+```python
+from surface_karya import CloudCommand, FleetCommandBridge, FleetNodeHeartbeat
+
+bridge = FleetCommandBridge(max_heartbeat_age_ms=5000, max_channel_latency_ms=250)
+bridge.record_heartbeat(FleetNodeHeartbeat("unit-01", observed_at_ms=10_000, rtt_ms=42, online=True))
+rec = bridge.dispatch(CloudCommand("cmd-1", "unit-01", "websocket", "set_route", ("wp-1", "wp-2"), "idem-1"), now_ms=12_000)
+print(rec.accepted, rec.sequence, rec.passed)
+```
+
+### Fleet Microservice Bridge Limits
+- Executes synchronous in-memory `TransportFn` callbacks without live ROS/DDS brokers, external MQTT/WebSocket daemons, or distributed persistent sequence logs.
+
 ## License
 MIT

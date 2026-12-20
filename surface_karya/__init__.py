@@ -525,6 +525,15 @@ from .shared_context_hub import (  # noqa: E402
     SurfaceAction,
     evaluate_shared_context_suite,
 )
+from .fleet_microservice_bridge import (  # noqa: E402
+    CloudCommand,
+    CommandEnvelope,
+    DispatchReceipt,
+    FleetBridgeError,
+    FleetCommandBridge,
+    FleetNodeHeartbeat,
+    run_fleet_bridge_eval,
+)
 __all__.extend([
     "ActionReceipt",
     "ContextHubError",
@@ -533,4 +542,11 @@ __all__.extend([
     "SharedContextHub",
     "SurfaceAction",
     "evaluate_shared_context_suite",
+    "CloudCommand",
+    "CommandEnvelope",
+    "DispatchReceipt",
+    "FleetBridgeError",
+    "FleetCommandBridge",
+    "FleetNodeHeartbeat",
+    "run_fleet_bridge_eval",
 ])
