@@ -534,6 +534,15 @@ from .fleet_microservice_bridge import (  # noqa: E402
     FleetNodeHeartbeat,
     run_fleet_bridge_eval,
 )
+from .multi_agent_orchestrator import (  # noqa: E402
+    AgentStep,
+    MultiAgentOrchestrator,
+    OrchestrationResult,
+    OrchestratorError,
+    OrchestratorPolicy,
+    StepRecord,
+    run_multi_agent_eval,
+)
 __all__.extend([
     "ActionReceipt",
     "ContextHubError",
@@ -549,4 +558,11 @@ __all__.extend([
     "FleetCommandBridge",
     "FleetNodeHeartbeat",
     "run_fleet_bridge_eval",
+    "AgentStep",
+    "MultiAgentOrchestrator",
+    "OrchestrationResult",
+    "OrchestratorError",
+    "OrchestratorPolicy",
+    "StepRecord",
+    "run_multi_agent_eval",
 ])
