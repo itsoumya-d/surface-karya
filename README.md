@@ -860,5 +860,11 @@ Runs ordered tool-enabled agent steps with tool allowlists, prompt-injection scr
 
 Measured on the 12-case fixed evaluation suite: naive single-agent runner scores **3 / 12** -> `MultiAgentOrchestrator` scores **12 / 12** (`6 / 6` pytest tests passing, zero external dependencies). Limits: synchronous in-memory runner callbacks without live LLM provider APIs or distributed checkpoint storage.
 
+## Experiment Rollout Gate (`surface_karya.experiment_rollout_gate`)
+
+Evaluates control vs treatment variant metrics (`exposures`, `conversions`, `errors`, `p95_latency_ms`) against minimum sample size, sample ratio mismatch (SRM), conversion uplift, error rate, latency SLA, and optional live `metrics_probe` hooks to emit deterministic `ship`, `hold`, or `rollback` verdicts (`python3 -m surface_karya.experiment_rollout_gate`).
+
+Measured on the 12-case fixed evaluation suite: naive uplift-only decision scores **3 / 12** -> `evaluate_experiment_rollout` scores **12 / 12** (`6 / 6` pytest tests passing, zero external dependencies). Limits: evaluates pre-aggregated counts offline; does not compute sequential Bayesian stopping or query live analytics warehouses directly.
+
 ## License
 MIT
