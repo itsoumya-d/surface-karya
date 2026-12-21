@@ -1,0 +1,164 @@
+{
+  "minComplianceScore": 80,
+  "cases": [
+    {
+      "caseId": "c01-approved-checkout-surface",
+      "expectApproved": true,
+      "controlId": "CTRL-01",
+      "controlName": "Encrypted Payment Transport",
+      "workflowType": "tls_check",
+      "surfacePayload": {
+        "surface_id": "checkout-summary",
+        "component_type": "card",
+        "title": "Checkout Confirmation",
+        "confidence_score": 0.94,
+        "props": { "currency": "SGD" },
+        "status": "ready"
+      },
+      "stubVerify": { "status": "pass" },
+      "stubExport": { "complianceSummary": { "overallScore": 94, "failingControls": 0 } }
+    },
+    {
+      "caseId": "c02-approved-approval-modal",
+      "expectApproved": true,
+      "controlId": "CTRL-02",
+      "controlName": "Human Approval Audit",
+      "workflowType": "hitl_gate",
+      "surfacePayload": {
+        "surface_id": "transfer-modal",
+        "component_type": "modal",
+        "title": "Confirm Settlement",
+        "confidence_score": 0.91,
+        "props": { "requirePin": true },
+        "status": "ready"
+      },
+      "stubVerify": { "status": "pass" },
+      "stubExport": { "complianceSummary": { "overallScore": 90, "failingControls": 0 } }
+    },
+    {
+      "caseId": "c03-approved-telemetry-table",
+      "expectApproved": true,
+      "controlId": "CTRL-03",
+      "controlName": "Immutable Audit Log Export",
+      "surfacePayload": {
+        "surface_id": "audit-table",
+        "component_type": "table",
+        "title": "Control Evidence Register",
+        "confidence_score": 0.89,
+        "props": { "pageSize": 25 },
+        "status": "ready"
+      },
+      "stubVerify": { "status": "pass" },
+      "stubExport": { "complianceSummary": { "overallScore": 88, "failingControls": 0 } }
+    },
+    {
+      "caseId": "c04-bad-ui-proto-pollution",
+      "expectApproved": false,
+      "controlId": "CTRL-04",
+      "controlName": "Schema Safety Check",
+      "surfacePayload": {
+        "surface_id": "bad-props",
+        "component_type": "widget",
+        "title": "",
+        "confidence_score": 2.5,
+        "props": { "__proto__": { "admin": true } },
+        "status": "draft"
+      },
+      "stubVerify": { "status": "pass" },
+      "stubExport": { "complianceSummary": { "overallScore": 95, "failingControls": 0 } }
+    },
+    {
+      "caseId": "c05-bad-ui-missing-fields",
+      "expectApproved": false,
+      "controlId": "CTRL-05",
+      "controlName": "Output Contract Check",
+      "surfacePayload": {
+        "title": "Orphan Card",
+        "confidence_score": -0.4
+      },
+      "stubVerify": { "status": "pass" },
+      "stubExport": { "complianceSummary": { "overallScore": 92, "failingControls": 0 } }
+    },
+    {
+      "caseId": "c06-valid-ui-control-verify-failed",
+      "expectApproved": false,
+      "controlId": "CTRL-06",
+      "controlName": "MFA Enforcement Check",
+      "workflowType": "mfa_verify",
+      "surfacePayload": {
+        "surface_id": "admin-form",
+        "component_type": "form",
+        "title": "Tenant Role Settings",
+        "confidence_score": 0.92,
+        "props": { "section": "auth" },
+        "status": "ready"
+      },
+      "stubVerify": { "status": "fail" },
+      "stubExport": { "complianceSummary": { "overallScore": 85, "failingControls": 0 } }
+    },
+    {
+      "caseId": "c07-valid-ui-low-export-score",
+      "expectApproved": false,
+      "controlId": "CTRL-07",
+      "controlName": "PDPA Retention Gate",
+      "surfacePayload": {
+        "surface_id": "retention-chart",
+        "component_type": "chart",
+        "title": "Audit Retention Window",
+        "confidence_score": 0.87,
+        "props": { "days": 365 },
+        "status": "ready"
+      },
+      "stubVerify": { "status": "pass" },
+      "stubExport": { "complianceSummary": { "overallScore": 62, "failingControls": 2 } }
+    },
+    {
+      "caseId": "c08-valid-ui-open-failing-control",
+      "expectApproved": false,
+      "controlId": "CTRL-08",
+      "controlName": "Key Rotation Policy",
+      "surfacePayload": {
+        "surface_id": "key-btn",
+        "component_type": "button",
+        "title": "Rotate API Credentials",
+        "confidence_score": 0.95,
+        "props": { "variant": "primary" },
+        "status": "ready"
+      },
+      "stubVerify": { "status": "pass" },
+      "stubExport": { "complianceSummary": { "overallScore": 84, "failingControls": 1 } }
+    },
+    {
+      "caseId": "c09-valid-ui-pending-control",
+      "expectApproved": false,
+      "controlId": "CTRL-09",
+      "controlName": "Backup Encryption Verification",
+      "surfacePayload": {
+        "surface_id": "backup-input",
+        "component_type": "input",
+        "title": "KMS Key ARN",
+        "confidence_score": 0.88,
+        "props": { "required": true },
+        "status": "ready"
+      },
+      "stubVerify": { "status": "pending" },
+      "stubExport": { "complianceSummary": { "overallScore": 91, "failingControls": 0 } }
+    },
+    {
+      "caseId": "c10-valid-ui-both-compliance-gates-fail",
+      "expectApproved": false,
+      "controlId": "CTRL-10",
+      "controlName": "Webhook Signature Verification",
+      "surfacePayload": {
+        "surface_id": "webhook-card",
+        "component_type": "card",
+        "title": "Signed Event Endpoint",
+        "confidence_score": 0.90,
+        "props": { "hmac": true },
+        "status": "ready"
+      },
+      "stubVerify": { "status": "fail" },
+      "stubExport": { "complianceSummary": { "overallScore": 55, "failingControls": 3 } }
+    }
+  ]
+}
