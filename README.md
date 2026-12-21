@@ -877,5 +877,11 @@ Measured on the 12-case fixed suite: connector-name-only baseline **5 / 12** -> 
 Together, `surface-karya` and [`certiflow-ai`](https://github.com/itsoumya-d/certiflow-ai) validate agent-generated UI surfaces (`verify_output`) while gating actions against `certiflow-ai` REST compliance verification and export scores (`POST /api/verify`, `GET /api/export`) via [`integrations/certiflow-ai`](integrations/certiflow-ai/README.md) (`5/10` UI-only -> `10/10` combined, `6/6` pytest tests passing).
 Run: `python3 integrations/certiflow-ai/run_example.py --eval` (`pytest -v tests/test_certiflow_ai_integration.py`).
 
+## Mobile REST & AI Streaming Response Gate (`surface_karya.mobile_stream_gate`)
+
+`handle_mobile_api_call` validates mobile REST and streamed AI assistant calls: method allowlists, safe relative API paths, payload byte caps, idempotency deduplication, content-type verification, bounded JSON chunk assembly (`max_chunks`, `done=True`), latency budgets, retries with secret-key redaction, and SHA-256 content digests (`python3 -m surface_karya.mobile_stream_gate --eval`).
+
+Measured on the 12-case fixed suite: HTTP-200-only baseline **4 / 12 (`0.3333`)** -> `handle_mobile_api_call` **12 / 12 (`1.0000`)** (`7 / 7` pytest tests passing, zero external dependencies). Limits: validates synchronous transport callbacks offline rather than opening live HTTP sockets or streaming SSE connections in CI.
+
 ## License
 MIT
