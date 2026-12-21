@@ -566,3 +566,21 @@ __all__.extend([
     "StepRecord",
     "run_multi_agent_eval",
 ])
+from .mobile_stream_gate import (
+    EndpointPolicy,
+    MobileApiConfigError,
+    MobileApiOutcome,
+    MobileApiRequest,
+    StreamEvalSummary,
+    handle_mobile_api_call,
+    run_mobile_stream_eval,
+)
+__all__.extend([
+    "EndpointPolicy",
+    "MobileApiConfigError",
+    "MobileApiOutcome",
+    "MobileApiRequest",
+    "StreamEvalSummary",
+    "handle_mobile_api_call",
+    "run_mobile_stream_eval",
+])
