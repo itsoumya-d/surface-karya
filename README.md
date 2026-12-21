@@ -872,5 +872,10 @@ Routes REST and MCP integration calls into customer systems with tenant allowlis
 
 Measured on the 12-case fixed suite: connector-name-only baseline **5 / 12** -> `TenantConnectorGateway` **12 / 12** (`6 / 6` pytest tests passing, zero external dependencies). Limits: synchronous in-process handlers and in-memory idempotency set; does not expose a live HTTP/MCP transport server or distributed token store.
 
+## Integration: `surface-karya` + `certiflow-ai`
+
+Together, `surface-karya` and [`certiflow-ai`](https://github.com/itsoumya-d/certiflow-ai) validate agent-generated UI surfaces (`verify_output`) while gating actions against `certiflow-ai` REST compliance verification and export scores (`POST /api/verify`, `GET /api/export`) via [`integrations/certiflow-ai`](integrations/certiflow-ai/README.md) (`5/10` UI-only -> `10/10` combined, `6/6` pytest tests passing).
+Run: `python3 integrations/certiflow-ai/run_example.py --eval` (`pytest -v tests/test_certiflow_ai_integration.py`).
+
 ## License
 MIT
