@@ -866,5 +866,11 @@ Evaluates control vs treatment variant metrics (`exposures`, `conversions`, `err
 
 Measured on the 12-case fixed evaluation suite: naive uplift-only decision scores **3 / 12** -> `evaluate_experiment_rollout` scores **12 / 12** (`6 / 6` pytest tests passing, zero external dependencies). Limits: evaluates pre-aggregated counts offline; does not compute sequential Bayesian stopping or query live analytics warehouses directly.
 
+## Tenant-Scoped REST/MCP Connector Gateway (`surface_karya.tenant_connector_gateway`)
+
+Routes REST and MCP integration calls into customer systems with tenant allowlists, OAuth scope verification, token expiry checks, JSON payload byte caps, required-field validation, per-tenant idempotency deduplication, secret-key redaction, and fail-closed handler error capture (`python3 -m surface_karya.tenant_connector_gateway`).
+
+Measured on the 12-case fixed suite: connector-name-only baseline **5 / 12** -> `TenantConnectorGateway` **12 / 12** (`6 / 6` pytest tests passing, zero external dependencies). Limits: synchronous in-process handlers and in-memory idempotency set; does not expose a live HTTP/MCP transport server or distributed token store.
+
 ## License
 MIT
