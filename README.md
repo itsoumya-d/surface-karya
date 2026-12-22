@@ -883,5 +883,11 @@ Run: `python3 integrations/certiflow-ai/run_example.py --eval` (`pytest -v tests
 
 Measured on the 12-case fixed suite: HTTP-200-only baseline **4 / 12 (`0.3333`)** -> `handle_mobile_api_call` **12 / 12 (`1.0000`)** (`7 / 7` pytest tests passing, zero external dependencies). Limits: validates synchronous transport callbacks offline rather than opening live HTTP sockets or streaming SSE connections in CI.
 
+## Internal Agent Workflow & Approval Engine (`surface_karya.workflow_approval_engine`)
+
+`execute_workflow_step` gates internal agent tool calls with allowlists, bounded retrieval context budgets, human-approval escalation (`awaiting_approval`), structured output key checks, grounded citation verification, secret-redacted tool errors, and deterministic SHA-256 audit digests (`python3 -m surface_karya.workflow_approval_engine --eval`).
+
+Measured on the 12-case fixed suite: exception-only baseline **5 / 12 (`0.4167`)** -> `execute_workflow_step` **12 / 12 (`1.0000`)** (`7 / 7` pytest tests passing, zero external dependencies). Limits: executes synchronous in-process runner callbacks without persistent workflow storage or live LLM calls in CI.
+
 ## License
 MIT

@@ -584,3 +584,23 @@ __all__.extend([
     "handle_mobile_api_call",
     "run_mobile_stream_eval",
 ])
+from .workflow_approval_engine import (
+    ApprovalEvalSummary,
+    ContextDoc,
+    WorkflowConfigError,
+    WorkflowPlan,
+    WorkflowPolicy,
+    WorkflowRunOutcome,
+    execute_workflow_step,
+    run_workflow_approval_eval,
+)
+__all__.extend([
+    "ApprovalEvalSummary",
+    "ContextDoc",
+    "WorkflowConfigError",
+    "WorkflowPlan",
+    "WorkflowPolicy",
+    "WorkflowRunOutcome",
+    "execute_workflow_step",
+    "run_workflow_approval_eval",
+])
