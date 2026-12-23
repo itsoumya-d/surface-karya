@@ -889,5 +889,11 @@ Measured on the 12-case fixed suite: HTTP-200-only baseline **4 / 12 (`0.3333`)*
 
 Measured on the 12-case fixed suite: exception-only baseline **5 / 12 (`0.4167`)** -> `execute_workflow_step` **12 / 12 (`1.0000`)** (`7 / 7` pytest tests passing, zero external dependencies). Limits: executes synchronous in-process runner callbacks without persistent workflow storage or live LLM calls in CI.
 
+## Integration: `surface-karya` + `gcp-workspace-identity-governor`
+
+Together, `surface-karya` and [`gcp-workspace-identity-governor`](https://github.com/itsoumya-d/gcp-workspace-identity-governor) gate agent-generated UI envelopes (`verify_output`) against regional logging and breach-reporting policies (`JurisdictionGovernor.audit_logging_policy`) via subprocess, approving only when both checks pass (`exit 0`).
+Run: `python3 integrations/gcp-workspace-identity-governor/run_example.py --governor-dir ../gcp-workspace-identity-governor` (`pytest -v tests/test_gcp_workspace_identity_governor_integration.py`).
+Measured on `fixtures/surface_governance_cases.json`: `2 / 4` UI-only baseline -> `4 / 4` combined decisions matched (`6 / 6` pytest integration tests passing, zero new dependencies).
+
 ## License
 MIT
