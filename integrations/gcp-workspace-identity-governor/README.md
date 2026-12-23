@@ -1,0 +1,3 @@
+Together, `surface-karya` and `gcp-workspace-identity-governor` gate agent-generated UI envelopes (`verify_output`) against regional logging and breach-reporting policies (`JurisdictionGovernor.audit_logging_policy`) via subprocess, approving only when both checks pass (`exit 0`).
+Run end to end from this repo: `python3 integrations/gcp-workspace-identity-governor/run_example.py --governor-dir ../gcp-workspace-identity-governor`
+Measured on `fixtures/surface_governance_cases.json`: `2 / 4` UI-only baseline -> `4 / 4` combined decisions matched (`6 / 6` pytest integration tests passing, zero new dependencies).

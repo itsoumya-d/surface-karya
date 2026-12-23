@@ -1,0 +1,68 @@
+{
+  "cases": [
+    {
+      "case_id": "sg_compliant_surface_and_pdpa",
+      "country": "sg",
+      "expected_combined_passed": true,
+      "surface_envelope": {
+        "surface_id": "agent-approval-sg-1",
+        "component_type": "modal",
+        "title": "Approve Singapore Workspace Action",
+        "props": { "confirmLabel": "Approve" },
+        "status": "ready"
+      },
+      "governance_input": {
+        "retention_days": 90,
+        "reporting_hours": 72
+      }
+    },
+    {
+      "case_id": "sg_flawed_ui_compliant_pdpa",
+      "country": "sg",
+      "expected_combined_passed": false,
+      "surface_envelope": {
+        "surface_id": "broken-card-sg-2",
+        "component_type": "unknown_widget",
+        "title": "   ",
+        "props": {},
+        "status": "draft"
+      },
+      "governance_input": {
+        "retention_days": 90,
+        "reporting_hours": 48
+      }
+    },
+    {
+      "case_id": "sg_clean_ui_breach_window_exceeded",
+      "country": "sg",
+      "expected_combined_passed": false,
+      "surface_envelope": {
+        "surface_id": "agent-panel-sg-3",
+        "component_type": "card",
+        "title": "Workspace Audit Panel",
+        "props": { "summary": "ok" },
+        "status": "ready"
+      },
+      "governance_input": {
+        "retention_days": 90,
+        "reporting_hours": 96
+      }
+    },
+    {
+      "case_id": "in_clean_ui_short_certin_retention",
+      "country": "in",
+      "expected_combined_passed": false,
+      "surface_envelope": {
+        "surface_id": "agent-table-in-4",
+        "component_type": "table",
+        "title": "Identity Audit Log",
+        "props": { "rows": [] },
+        "status": "ready"
+      },
+      "governance_input": {
+        "retention_days": 90,
+        "reporting_hours": 6
+      }
+    }
+  ]
+}
