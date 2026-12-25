@@ -895,5 +895,11 @@ Together, `surface-karya` and [`gcp-workspace-identity-governor`](https://github
 Run: `python3 integrations/gcp-workspace-identity-governor/run_example.py --governor-dir ../gcp-workspace-identity-governor` (`pytest -v tests/test_gcp_workspace_identity_governor_integration.py`).
 Measured on `fixtures/surface_governance_cases.json`: `2 / 4` UI-only baseline -> `4 / 4` combined decisions matched (`6 / 6` pytest integration tests passing, zero new dependencies).
 
+## Model Quality, Regression & Fairness Benchmark (`surface_karya.model_eval_benchmark`)
+
+`evaluate_model_benchmark`, `evaluate_benchmark_file`, and `run_model_eval_suite` score binary evaluation traces across accuracy, baseline regression delta, cross-group fairness gap, p95 latency, and average cost, returning `promote` / `hold` / `reject` decisions with typed `EvalBenchmarkError` handling (`python3 -m surface_karya.model_eval_benchmark`).
+
+Measured on the 12-case fixed suite: accuracy-only baseline **4 / 12** -> `evaluate_model_benchmark` **12 / 12** (`7 / 7` pytest tests passing, zero external dependencies). Limits: evaluates offline binary JSON evaluation records without invoking live LLM APIs or statistical significance resampling.
+
 ## License
 MIT
