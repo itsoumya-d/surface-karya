@@ -604,3 +604,19 @@ __all__.extend([
     "execute_workflow_step",
     "run_workflow_approval_eval",
 ])
+from .model_eval_benchmark import (
+    BenchmarkReport,
+    BenchmarkThresholds,
+    EvalBenchmarkError,
+    evaluate_benchmark_file,
+    evaluate_model_benchmark,
+    run_model_eval_suite,
+)
+__all__.extend([
+    "BenchmarkReport",
+    "BenchmarkThresholds",
+    "EvalBenchmarkError",
+    "evaluate_benchmark_file",
+    "evaluate_model_benchmark",
+    "run_model_eval_suite",
+])
