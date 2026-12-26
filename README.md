@@ -901,5 +901,11 @@ Measured on `fixtures/surface_governance_cases.json`: `2 / 4` UI-only baseline -
 
 Measured on the 12-case fixed suite: accuracy-only baseline **4 / 12** -> `evaluate_model_benchmark` **12 / 12** (`7 / 7` pytest tests passing, zero external dependencies). Limits: evaluates offline binary JSON evaluation records without invoking live LLM APIs or statistical significance resampling.
 
+## Multi-Turn Conversational RAG & Tool-Calling Agent (`surface_karya.conversational_rag_agent`)
+
+`run_agent_turn`, `ConversationMemory`, and `retrieve_knowledge` combine bounded FIFO multi-turn memory, IDF-weighted offline RAG grounding with citations, allowlisted tool calling with secret-key redaction, clarification prompts on ambiguous/ungrounded queries, and safe fallback on retrieval/tool failures (`python3 -m surface_karya.conversational_rag_agent`).
+
+Measured on the 10-case fixed evaluation suite (`run_conversational_eval_suite`): answer-only baseline **3 / 10** -> `run_agent_turn` **10 / 10** with `0` leaked secrets (`6 / 6` pytest tests passing). Limits: runs in-memory with deterministic tokenization and synchronous tool callbacks without live LLM calls or external vector databases.
+
 ## License
 MIT

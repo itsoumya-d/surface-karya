@@ -620,3 +620,21 @@ __all__.extend([
     "evaluate_model_benchmark",
     "run_model_eval_suite",
 ])
+from .conversational_rag_agent import (
+    AgentTurnResult,
+    ConversationMemory,
+    ConversationalAgentError,
+    KnowledgeDoc,
+    retrieve_knowledge,
+    run_agent_turn,
+    run_conversational_eval_suite,
+)
+__all__.extend([
+    "AgentTurnResult",
+    "ConversationMemory",
+    "ConversationalAgentError",
+    "KnowledgeDoc",
+    "retrieve_knowledge",
+    "run_agent_turn",
+    "run_conversational_eval_suite",
+])
