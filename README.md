@@ -915,3 +915,13 @@ Measured on `fixtures/audit_corrections.json`: `0 / 6` baseline -> `6 / 6` expec
 
 ## License
 MIT
+
+## Native core (Go)
+
+`go/shapesurfacepayload` is the Go version of `shape_surface_payload` in `surface_karya/customer_agent.py`. It adapts agent reply copy and action metadata into channel-specific UI surface payloads for `web`, `messaging`, and `voice`.
+
+Why native: It runs without a Python runtime using only the Go standard library, with strict static typing and non-mutating copies of caller inputs.
+
+Run its tests: `cd go && go test -race ./...`
+
+Parity: the Go code and the original give the same answer on all 12 cases of `fixtures/shapesurfacepayload.json`, which `scripts/native_fixtures.py` writes by running the original.
