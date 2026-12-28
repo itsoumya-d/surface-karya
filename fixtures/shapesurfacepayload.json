@@ -1,0 +1,272 @@
+{
+  "unit": "shapesurfacepayload",
+  "source": "surface_karya/customer_agent.py:shape_surface_payload",
+  "cases": [
+    {
+      "name": "web_card_with_data",
+      "args": [
+        "web",
+        "Order confirmed.",
+        [
+          "Track",
+          "Receipt"
+        ],
+        {
+          "order_id": "A-101",
+          "total": 42
+        }
+      ],
+      "expected": [
+        "Order confirmed.",
+        {
+          "surface_type": "card",
+          "actions": [
+            "Track",
+            "Receipt"
+          ],
+          "data": {
+            "order_id": "A-101",
+            "total": 42
+          }
+        }
+      ]
+    },
+    {
+      "name": "web_card_with_actions",
+      "args": [
+        "web",
+        "Choose a plan.",
+        [
+          "Starter",
+          "Pro"
+        ],
+        null
+      ],
+      "expected": [
+        "Choose a plan.",
+        {
+          "surface_type": "card",
+          "actions": [
+            "Starter",
+            "Pro"
+          ],
+          "data": {}
+        }
+      ]
+    },
+    {
+      "name": "messaging_two_replies",
+      "args": [
+        "messaging",
+        "Need help with billing?",
+        [
+          "Yes",
+          "No"
+        ],
+        null
+      ],
+      "expected": [
+        "Need help with billing?",
+        {
+          "surface_type": "quick_reply",
+          "actions": [
+            "Yes",
+            "No"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "messaging_three_replies",
+      "args": [
+        "messaging",
+        "Pick a time slot.",
+        [
+          "9 AM",
+          "1 PM",
+          "5 PM"
+        ],
+        null
+      ],
+      "expected": [
+        "Pick a time slot.",
+        {
+          "surface_type": "quick_reply",
+          "actions": [
+            "9 AM",
+            "1 PM",
+            "5 PM"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "voice_strips_url",
+      "args": [
+        "voice",
+        "Visit https://example.com/help for details.",
+        [
+          "Ignore"
+        ],
+        {
+          "k": 1
+        }
+      ],
+      "expected": [
+        "Visit for details.",
+        {
+          "surface_type": "speech",
+          "ssml_ready": true,
+          "actions": []
+        }
+      ]
+    },
+    {
+      "name": "voice_strips_markdown",
+      "args": [
+        "voice",
+        "Your *order* is **ready** `now` ~~soon~~.",
+        [],
+        null
+      ],
+      "expected": [
+        "Your order is ready now soon.",
+        {
+          "surface_type": "speech",
+          "ssml_ready": true,
+          "actions": []
+        }
+      ]
+    },
+    {
+      "name": "empty_voice_only_markdown_and_url",
+      "args": [
+        "voice",
+        "  **https://example.com**  ",
+        [],
+        null
+      ],
+      "expected": [
+        "",
+        {
+          "surface_type": "speech",
+          "ssml_ready": true,
+          "actions": []
+        }
+      ]
+    },
+    {
+      "name": "empty_messaging_blank_replies",
+      "args": [
+        "messaging",
+        "",
+        [
+          "",
+          "   ",
+          "\t"
+        ],
+        null
+      ],
+      "expected": [
+        "",
+        {
+          "surface_type": "quick_reply",
+          "actions": []
+        }
+      ]
+    },
+    {
+      "name": "limit_messaging_caps_at_three",
+      "args": [
+        "messaging",
+        "Pick one.",
+        [
+          "One",
+          " Two ",
+          "Three",
+          "Four",
+          "Five"
+        ],
+        null
+      ],
+      "expected": [
+        "Pick one.",
+        {
+          "surface_type": "quick_reply",
+          "actions": [
+            "One",
+            "Two",
+            "Three"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "unicode_voice_and_web",
+      "args": [
+        "voice",
+        "Namaste 🙏 *Kolkata* https://example.com/नमस्ते  done",
+        [],
+        null
+      ],
+      "expected": [
+        "Namaste 🙏 Kolkata done",
+        {
+          "surface_type": "speech",
+          "ssml_ready": true,
+          "actions": []
+        }
+      ]
+    },
+    {
+      "name": "duplicate_actions_preserved",
+      "args": [
+        "messaging",
+        "Repeat?",
+        [
+          "Retry",
+          "Retry",
+          "Cancel",
+          "Cancel"
+        ],
+        null
+      ],
+      "expected": [
+        "Repeat?",
+        {
+          "surface_type": "quick_reply",
+          "actions": [
+            "Retry",
+            "Retry",
+            "Cancel"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "invalid_channel_falls_back_to_card",
+      "args": [
+        "unknown",
+        "Fallback copy.",
+        [
+          "OK"
+        ],
+        {
+          "fallback": true
+        }
+      ],
+      "expected": [
+        "Fallback copy.",
+        {
+          "surface_type": "card",
+          "actions": [
+            "OK"
+          ],
+          "data": {
+            "fallback": true
+          }
+        }
+      ]
+    }
+  ]
+}
