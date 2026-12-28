@@ -907,5 +907,11 @@ Measured on the 12-case fixed suite: accuracy-only baseline **4 / 12** -> `evalu
 
 Measured on the 10-case fixed evaluation suite (`run_conversational_eval_suite`): answer-only baseline **3 / 10** -> `run_agent_turn` **10 / 10** with `0` leaked secrets (`6 / 6` pytest tests passing). Limits: runs in-memory with deterministic tokenization and synchronous tool callbacks without live LLM calls or external vector databases.
 
+## Integration: `surface-karya` + `factory-monitor`
+
+Together, `surface-karya` and [`factory-monitor`](https://github.com/itsoumya-d/factory-monitor) submit operator audit corrections through `factory-monitor`'s public REST endpoints (`POST /api/v1/audit/corrections` and `/commit`), gate large deltas (`|actual - reported| > 100`) for double confirmation, and emit a rubric-verified Generative UI summary card.
+Run: `python3 integrations/factory-monitor/run_example.py` (`pytest -v tests/test_factory_monitor_integration.py`).
+Measured on `fixtures/audit_corrections.json`: `0 / 6` baseline -> `6 / 6` expected decisions matched (`4` committed, `1` awaiting_confirmation, `1` rejected), `100 / 100` `verify_output` card score (`6 / 6` pytest tests passing, zero new dependencies).
+
 ## License
 MIT
