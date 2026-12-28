@@ -118,7 +118,7 @@ def evaluate_delivery_gate(
             ci_blocked = True
             blocked_gates.append(f"{gate.gate_id}:probe_failed")
 
-    surface_ok = surface_score >= min_surface_score
+    surface_ok = surface_score >= min_surface_score and not surface_res.blocking
     if auth_blocked:
         verdict = "BLOCKED_AUTH"
     elif ci_blocked:

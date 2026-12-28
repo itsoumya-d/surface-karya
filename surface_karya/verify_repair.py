@@ -1,6 +1,7 @@
 """Verify-and-repair loop for generative UI components and agent surface envelopes.
 
 Scores UI envelopes against a declarative weighted rubric (rubric.json),
+fails any payload that carries a reserved prototype pollution key whatever its score,
 mechanically repairs structural, whitespace, and bounded numeric fields up to 3 rounds,
 reports non-mechanical issues for human review without guessing, and logs all attempts
 to a JSONL audit ledger.
@@ -11,10 +12,11 @@ from __future__ import annotations
 import copy
 import json
 import re
+import unicodedata
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Set
+from typing import Any, Dict, List, Mapping, Optional, Set, Tuple
 
 VALID_COMPONENT_TYPES: Set[str] = {
     "button",
@@ -25,6 +27,13 @@ VALID_COMPONENT_TYPES: Set[str] = {
     "input",
     "chart",
 }
+
+# Containers nested deeper than this are refused rather than scanned part way.
+MAX_NESTING_DEPTH = 100
+# Blocking findings listed one by one before the rest are only counted.
+MAX_LISTED_FINDINGS = 20
+
+_PATH_SEPARATORS = re.compile(r"[.\[\]/'\"]+")
 
 
 @dataclass(frozen=True)
@@ -44,6 +53,8 @@ class VerificationScore:
     threshold: int
     passed: bool
     checks: List[CheckResult]
+    # Findings that fail verification on their own, whatever the score.
+    blocking: List[str] = field(default_factory=list)
 
     @property
     def check_map(self) -> Dict[str, bool]:
@@ -60,6 +71,8 @@ class RepairResult:
     repaired_fields: List[str]
     unresolved_issues: List[str]
     history: List[Dict[str, Any]] = field(default_factory=list)
+    # Paths of the reserved keys that were stripped, for example "$.props.__proto__".
+    removed_keys: List[str] = field(default_factory=list)
 
 
 def default_rubric_path() -> Path:
@@ -75,8 +88,81 @@ def load_rubric(rubric_path: Optional[str] = None) -> Dict[str, Any]:
     return data
 
 
+def _is_reserved_key(key: Any) -> bool:
+    """True when a merge or path setter in JavaScript could reach a prototype through this key.
+
+    JavaScript itself only reacts to the exact names. Copies disguised with
+    compatibility characters, invisible characters or padding are refused too, because
+    a later clean-up step would turn them into the real key. Case is ignored for
+    __proto__ only: "Constructor" and "Prototype" are ordinary words, for example as
+    table column names.
+    """
+    if not isinstance(key, str):
+        return False
+    text = "".join(ch for ch in unicodedata.normalize("NFKC", key) if unicodedata.category(ch)[0] not in "CZ")
+    if "__proto__" in text.casefold():
+        return True
+    parts = [part for part in _PATH_SEPARATORS.split(text) if part]
+    if parts in (["constructor"], ["prototype"]):
+        return True
+    return ("constructor", "prototype") in zip(parts, parts[1:])
+
+
+def _child_path(path: str, key: Any) -> str:
+    if isinstance(key, str) and key.isidentifier() and len(key) <= 60:
+        return f"{path}.{key}"
+    shown = str(key)
+    return f"{path}[{json.dumps(shown if len(shown) <= 60 else shown[:60] + '...')}]"
+
+
+def _is_container(value: Any) -> bool:
+    return isinstance(value, (Mapping, list, tuple))
+
+
+def _find_reserved_keys(data: Any) -> Tuple[List[str], bool]:
+    """Returns the path of every reserved key at any depth, and whether nesting is too deep.
+
+    Walks with an explicit stack so hostile nesting cannot exhaust the call stack.
+    """
+    found: List[str] = []
+    stack: List[Tuple[Any, str, int]] = [(data, "$", 1)] if _is_container(data) else []
+    while stack:
+        value, path, depth = stack.pop()
+        if isinstance(value, Mapping):
+            found.extend(_child_path(path, key) for key in value if _is_reserved_key(key))
+            children = [(child, _child_path(path, key)) for key, child in value.items() if _is_container(child)]
+        else:
+            children = [(child, f"{path}[{index}]") for index, child in enumerate(value) if _is_container(child)]
+        if depth > MAX_NESTING_DEPTH:
+            return found, True
+        stack.extend((child, child_path, depth + 1) for child, child_path in children)
+    return sorted(found), False
+
+
+def _strip_reserved_keys(value: Any) -> Any:
+    """Copies value without reserved keys. Only call once nesting depth has been checked."""
+    if isinstance(value, Mapping):
+        return {k: _strip_reserved_keys(v) for k, v in value.items() if not _is_reserved_key(k)}
+    if isinstance(value, list):
+        return [_strip_reserved_keys(v) for v in value]
+    if isinstance(value, tuple):
+        return tuple(_strip_reserved_keys(v) for v in value)
+    return value
+
+
+def _summarize(paths: List[str]) -> List[str]:
+    if len(paths) <= MAX_LISTED_FINDINGS:
+        return paths
+    return paths[:MAX_LISTED_FINDINGS] + [f"... and {len(paths) - MAX_LISTED_FINDINGS} more"]
+
+
 def verify_output(data: Dict[str, Any], rubric_path: Optional[str] = None) -> VerificationScore:
-    """Scores generative UI envelope from 0 to 100 against rubric checks."""
+    """Scores generative UI envelope from 0 to 100 against rubric checks.
+
+    A payload passes when its score reaches the threshold and nothing is listed in
+    `blocking`. Reserved prototype pollution keys are searched for at every depth and
+    always block, also when a custom rubric leaves out `props_integrity`.
+    """
     if not isinstance(data, dict):
         return VerificationScore(
             score=0,
@@ -85,6 +171,17 @@ def verify_output(data: Dict[str, Any], rubric_path: Optional[str] = None) -> Ve
             checks=[
                 CheckResult("payload_structure", 100, False, "Payload must be a non-null dictionary", False)
             ],
+        )
+
+    reserved_keys, too_deep = _find_reserved_keys(data)
+    if too_deep:
+        issue = f"Payload is nested deeper than {MAX_NESTING_DEPTH} levels and cannot be checked safely"
+        return VerificationScore(
+            score=0,
+            threshold=80,
+            passed=False,
+            checks=[CheckResult("payload_structure", 100, False, issue, False)],
+            blocking=[issue],
         )
 
     rubric = load_rubric(rubric_path)
@@ -167,35 +264,33 @@ def verify_output(data: Dict[str, Any], rubric_path: Optional[str] = None) -> Ve
                 results.append(CheckResult(name, weight, False, f"Confidence score {score!r} is non-numeric", False))
 
         elif name == "props_integrity":
-            props = data.get("props")
-            if not isinstance(props, dict):
+            if reserved_keys:
+                results.append(
+                    CheckResult(
+                        name,
+                        weight,
+                        False,
+                        f"Payload contains forbidden prototype pollution keys: {_summarize(reserved_keys)}",
+                        True,
+                    )
+                )
+            elif not isinstance(data.get("props"), dict):
                 results.append(CheckResult(name, weight, False, "Props must be a dictionary", True))
             else:
-                forbidden = {"__proto__", "constructor", "prototype"}
-                found_forbidden = [k for k in forbidden if k in props]
-                if found_forbidden:
-                    results.append(
-                        CheckResult(
-                            name,
-                            weight,
-                            False,
-                            f"Props contain forbidden prototype pollution keys: {found_forbidden}",
-                            True,
-                        )
-                    )
-                else:
-                    results.append(CheckResult(name, weight, True, "Props dictionary structure is secure", is_mech))
-                    total_score += weight
+                results.append(CheckResult(name, weight, True, "Props dictionary structure is secure", is_mech))
+                total_score += weight
 
         else:
             results.append(CheckResult(name, weight, True, f"Custom check {name} defaulted to pass", is_mech))
             total_score += weight
 
+    blocking = [f"Reserved key: {path}" for path in _summarize(reserved_keys)]
     return VerificationScore(
         score=total_score,
         threshold=threshold,
-        passed=total_score >= threshold,
+        passed=total_score >= threshold and not blocking,
         checks=results,
+        blocking=blocking,
     )
 
 
@@ -208,14 +303,18 @@ def repair_output(
     """Executes verify-and-repair loop for up to max_rounds (default 3).
 
     Repairs only mechanical faults (whitespace, default envelope fields,
-    confidence clamping, and prototype pollution stripping). Non-mechanical
+    confidence clamping, and prototype pollution stripping at any depth). Non-mechanical
     faults are flagged in unresolved_issues for human review and never fabricated.
     Appends each iteration as a structured JSON record into ledger_path.
+    Raises ValueError when the payload is nested too deeply to be checked safely.
     """
+    if _find_reserved_keys(data)[1]:
+        raise ValueError(f"Refusing to repair a payload nested deeper than {MAX_NESTING_DEPTH} levels")
     cur = copy.deepcopy(data)
     repaired_fields: List[str] = []
     unresolved_issues: List[str] = []
     history: List[Dict[str, Any]] = []
+    removed_keys: List[str] = []
 
     last_score = verify_output(cur, rubric_path)
 
@@ -224,6 +323,11 @@ def repair_output(
             break
 
         round_repaired_fields: List[str] = []
+
+        # Outside the per-check loop so a custom rubric cannot switch it off.
+        round_removed_keys = _summarize(_find_reserved_keys(cur)[0])
+        if round_removed_keys:
+            cur = _strip_reserved_keys(cur)
 
         for check in last_score.checks:
             if check.passed:
@@ -281,18 +385,13 @@ def repair_output(
                         unresolved_issues.append(msg)
 
             elif check.name == "props_integrity":
-                props = cur.get("props")
-                if isinstance(props, dict):
-                    cleaned_props = {
-                        k: v for k, v in props.items()
-                        if k not in {"__proto__", "constructor", "prototype"}
-                    }
-                    if cleaned_props != props:
-                        cur["props"] = cleaned_props
-                        round_repaired_fields.append("props_security")
-                else:
+                if not isinstance(cur.get("props"), dict):
                     cur["props"] = {}
                     round_repaired_fields.append("props")
+
+        if round_removed_keys:
+            round_repaired_fields.append("props_security")
+            removed_keys.extend(round_removed_keys)
 
         for f in round_repaired_fields:
             if f not in repaired_fields:
@@ -306,6 +405,7 @@ def repair_output(
             "score_before": last_score.score,
             "score_after": new_score.score,
             "repaired_fields": round_repaired_fields,
+            "removed_keys": round_removed_keys,
             "passed": new_score.passed,
         }
         history.append(record)
@@ -326,4 +426,5 @@ def repair_output(
         repaired_fields=repaired_fields,
         unresolved_issues=unresolved_issues,
         history=history,
+        removed_keys=removed_keys,
     )
