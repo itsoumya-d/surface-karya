@@ -1,0 +1,88 @@
+{
+  "cases": [
+    {
+      "case_id": "fm-01-under-count-commit",
+      "zone_id": "line-a",
+      "reported_count": 1420,
+      "actual_count": 1485,
+      "ts_from": "2026-12-28T08:00:00Z",
+      "ts_to": "2026-12-28T09:00:00Z",
+      "failure_tags": 1,
+      "notes": "Missed cartons during steam glare.",
+      "operator_id": "op-01",
+      "wants_retrain": false,
+      "confirm_big_delta": false,
+      "expected_action": "committed"
+    },
+    {
+      "case_id": "fm-02-zero-delta-commit",
+      "zone_id": "line-a",
+      "reported_count": 500,
+      "actual_count": 500,
+      "ts_from": "2026-12-28T09:00:00Z",
+      "ts_to": "2026-12-28T10:00:00Z",
+      "failure_tags": 0,
+      "notes": null,
+      "operator_id": "op-01",
+      "wants_retrain": false,
+      "confirm_big_delta": false,
+      "expected_action": "committed"
+    },
+    {
+      "case_id": "fm-03-boundary-delta-100-commit",
+      "zone_id": "line-b",
+      "reported_count": 400,
+      "actual_count": 500,
+      "ts_from": "2026-12-28T08:00:00Z",
+      "ts_to": "2026-12-28T09:00:00Z",
+      "failure_tags": 8,
+      "notes": "Exact BIG_DELTA_CONFIRM boundary.",
+      "operator_id": "op-02",
+      "wants_retrain": true,
+      "confirm_big_delta": false,
+      "expected_action": "committed"
+    },
+    {
+      "case_id": "fm-04-big-delta-101-awaiting",
+      "zone_id": "line-b",
+      "reported_count": 400,
+      "actual_count": 501,
+      "ts_from": "2026-12-28T09:00:00Z",
+      "ts_to": "2026-12-28T10:00:00Z",
+      "failure_tags": 2,
+      "notes": "Double count exceeds BIG_DELTA_CONFIRM.",
+      "operator_id": "op-02",
+      "wants_retrain": false,
+      "confirm_big_delta": false,
+      "expected_action": "awaiting_confirmation"
+    },
+    {
+      "case_id": "fm-05-big-delta-confirmed-commit",
+      "zone_id": "line-c",
+      "reported_count": 300,
+      "actual_count": 450,
+      "ts_from": "2026-12-28T09:00:00Z",
+      "ts_to": "2026-12-28T10:00:00Z",
+      "failure_tags": 4,
+      "notes": "Operator double-confirmed correction.",
+      "operator_id": "op-03",
+      "wants_retrain": true,
+      "confirm_big_delta": true,
+      "expected_action": "committed"
+    },
+    {
+      "case_id": "fm-06-malformed-negative-count",
+      "zone_id": "line-c",
+      "reported_count": -5,
+      "actual_count": 100,
+      "ts_from": "2026-12-28T09:00:00Z",
+      "ts_to": "2026-12-28T10:00:00Z",
+      "failure_tags": 1,
+      "notes": "Invalid negative count must be rejected before API call.",
+      "operator_id": "op-03",
+      "wants_retrain": false,
+      "confirm_big_delta": false,
+      "expected_action": "rejected"
+    }
+  ]
+}
