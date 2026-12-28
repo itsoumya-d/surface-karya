@@ -7,7 +7,7 @@ from dataclasses import asdict
 import json
 from pathlib import Path
 import sys
-from typing import Any, Dict, List, Optional
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from .availability_monitor import ProbeStatus, ProductionAvailabilityMonitor, ServiceEndpoint
 from .task_verifier import (
@@ -20,13 +20,36 @@ from .task_verifier import (
 from .verify_repair import load_rubric, repair_output, verify_output
 
 
-def _read_json_dict(path_str: str) -> Dict[str, Any]:
+def _reject_duplicate_names(pairs: List[Tuple[str, Any]]) -> Dict[str, Any]:
+    result: Dict[str, Any] = {}
+    for name, value in pairs:
+        if name in result:
+            raise ValueError(f"duplicate name {json.dumps(name[:60])} in one JSON object")
+        result[name] = value
+    return result
+
+
+def _read_surface_json(path_str: str) -> Dict[str, Any]:
+    """Reads a surface payload, refusing repeated names.
+
+    Python keeps the last of two equal names and other parsers keep the first, so a
+    repeated name can show this tool a clean value and the renderer a hostile one.
+    """
+    return _read_json_dict(path_str, object_pairs_hook=_reject_duplicate_names)
+
+
+def _read_json_dict(
+    path_str: str,
+    object_pairs_hook: Optional[Callable[[List[Tuple[str, Any]]], Dict[str, Any]]] = None,
+) -> Dict[str, Any]:
     path = Path(path_str)
     if not path.is_file():
         raise FileNotFoundError(f"Input file not found: {path}")
     try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-    except json.JSONDecodeError as exc:
+        data = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=object_pairs_hook)
+    except RecursionError as exc:
+        raise ValueError(f"JSON in {path} is nested too deeply to be read safely") from exc
+    except ValueError as exc:
         raise ValueError(f"Malformed JSON in {path}: {exc}") from exc
     if not isinstance(data, dict) or not data:
         raise ValueError(f"Input JSON in {path} must be a non-empty JSON object")
@@ -44,7 +67,7 @@ def _cmd_inspect_rubric(args: argparse.Namespace) -> int:
 
 
 def _cmd_verify(args: argparse.Namespace) -> int:
-    data = _read_json_dict(args.input_file)
+    data = _read_surface_json(args.input_file)
     result = verify_output(data, rubric_path=args.rubric)
     _emit(asdict(result))
     return 0 if result.passed else 1
@@ -53,7 +76,7 @@ def _cmd_verify(args: argparse.Namespace) -> int:
 def _cmd_repair(args: argparse.Namespace) -> int:
     if (args.out or args.ledger) and not args.approve:
         raise PermissionError("Refusing to write files without explicit --approve flag")
-    data = _read_json_dict(args.input_file)
+    data = _read_surface_json(args.input_file)
     ledger_target = args.ledger if (args.approve and args.ledger) else None
     result = repair_output(data, rubric_path=args.rubric, ledger_path=ledger_target)
     if args.approve and args.out:

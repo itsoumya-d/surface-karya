@@ -30,7 +30,7 @@
       "name": "props_integrity",
       "weight": 20,
       "mechanical": true,
-      "description": "Props dictionary free of prototype pollution keys ('__proto__', 'constructor', 'prototype') and valid dictionary structure"
+      "description": "Props is a dictionary and the payload is free of prototype pollution keys ('__proto__', 'constructor', 'prototype') at any depth; such a key fails verification whatever the score"
     }
   ]
 }

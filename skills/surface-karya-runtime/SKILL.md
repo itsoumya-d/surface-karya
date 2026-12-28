@@ -10,7 +10,7 @@ Use this skill whenever an AI coding agent (Claude Code, Codex, or Cursor) needs
 
 2. Score an incoming generative UI surface payload without modifying any files:
    `python3 -m surface_karya.cli verify skills/surface-karya-runtime/fixtures/broken_surface.json`
-   Good result: prints JSON with numeric `score`, `threshold`, `passed` boolean, and failing check details (`0` if passing, `1` if below threshold).
+   Good result: prints JSON with numeric `score`, `threshold`, `passed` boolean, and failing check details (`0` if passing, `1` if below threshold or if `blocking` lists a prototype pollution key, which fails at any score).
 
 3. Run a non-destructive repair preview to inspect mechanical fixes and unresolved semantic issues:
    `python3 -m surface_karya.cli repair skills/surface-karya-runtime/fixtures/broken_surface.json --dry-run`

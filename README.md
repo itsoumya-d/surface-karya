@@ -112,13 +112,15 @@ Production quality assurance and automated envelope repair loop (`verify_output`
 
 Passing score threshold: **80 / 100**. Maximum repair rounds: **3**.
 
+A payload passes when its score reaches the threshold **and** `blocking` is empty. A prototype pollution key anywhere in the payload is a blocking finding: `verify` exits `1` with `passed: false` whatever the score. The other checks only cost points, so a payload with one of them failing (for example an unrecognized component type, a missing `surface_id` or a non-numeric confidence score) still scores 80 and passes. Read `checks` and `unresolved_issues`, not only `passed`.
+
 | Check ID | Weight | Category | Fault Type | Verification & Repair Rule |
 |:---|:---:|:---|:---|:---|
 | `required_envelope` | 20 | Schema | Mechanical | Enforces required fields (`surface_id`, `component_type`, `props`, `status`). Defaults missing `props` to `{}` and `status` to `"READY"`. Missing IDs are reported as non-mechanical. |
 | `title_formatting` | 20 | Content | Mechanical | Validates non-empty title/label. Strips non-printable control characters (`\x00-\x1f`) and normalizes multi-space runs to single space. |
 | `component_type_valid` | 20 | Semantics | Non-Mechanical | Verifies component type belongs to supported UI catalog (`button`, `card`, `form`, `modal`, `table`, `input`, `chart`). Unrecognized types are reported for human review. |
 | `confidence_score_bounds` | 20 | Metric | Mechanical | Validates confidence score in `[0.0, 1.0]`. Clamps out-of-range floats or defaults missing scores to `1.0`. Non-numeric values are reported. |
-| `props_integrity` | 20 | Security | Mechanical | Strictly rejects prototype pollution keys (`__proto__`, `constructor`, `prototype`) from `props` dictionary. Removes malicious keys automatically. |
+| `props_integrity` | 20 | Security | Mechanical | Requires `props` to be a dictionary. **Blocking:** rejects prototype pollution keys (`__proto__`, `constructor`, `prototype`) at any depth of the payload, including inside arrays, written with `\u` escapes, or as a path such as `constructor.prototype.x`. `repair` removes them all and lists them in `removed_keys` (the first 20 by path, then a count). |
 
 ### Before / After Example
 
@@ -141,7 +143,7 @@ broken_payload = {
 # Initial score before repair
 score_before = verify_output(broken_payload)
 print(f"Before: score={score_before.score}/100, passed={score_before.passed}")
-# Output: Before: score=40/100, passed=False
+# Output: Before: score=20/100, passed=False
 
 # 2. Automated repair loop with JSONL audit trail
 repair_result = repair_output(broken_payload, ledger_path="./repair_ledger.jsonl", max_rounds=3)
@@ -154,6 +156,9 @@ print(f"Repairs: {repair_result.repaired_fields}")
 ### Limits
 - Non-mechanical structural decisions (such as determining the semantic layout of an unrecognized widget or assigning new identifiers) are reported in `unresolved_issues` for human review rather than invented by heuristics.
 - Repair iterations are hard-capped at 3 rounds to guarantee deterministic execution bounds.
+- Payloads nested deeper than 100 levels are not scanned part way: `verify_output` fails them and `repair_output` raises `ValueError`.
+- The CLI `verify` and `repair` commands refuse JSON that repeats a name inside one object (exit `2`), because parsers disagree on which value wins. `verify_output` receives an already parsed dictionary and cannot see repeated names.
+- Only key names are checked for prototype pollution. Text values are not checked for markup such as `<script>`; escape them where you render.
 
 ## Care Assistant Agent Workflow Engine
 
