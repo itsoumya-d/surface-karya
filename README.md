@@ -940,3 +940,17 @@ Measured on the fixed 12-case suite (`8` faulty, `4` valid): allow-all baseline 
 ### Limits
 - Validates declarative connector JSON manifests and synchronous `sanity_probe` callbacks locally without connecting to live external SaaS APIs, Okta, or AWS IAM.
 
+## Service-Agent Reply Verification & Feedback Loop (`agent_response_feedback.py`)
+
+After this, service-desk and engineering teams can validate generated agent replies against secret/PII leakage, blocked phrases, citation allowlists, confidence thresholds, latency SLAs, and optional policy hooks, and track supervisor approvals in an append-only `FeedbackLoopLedger` with one command:
+
+```bash
+python3 -m surface_karya.agent_response_feedback --eval
+pytest -v tests/test_agent_response_feedback.py
+```
+
+Measured on the fixed 12-case suite (`run_agent_response_eval`): pass-through baseline **`3 / 12`** -> `evaluate_agent_response` **`12 / 12`** (`conservation_ok: true`, `6 / 6` pytest tests passing).
+
+### Limits
+- Runs synchronous regex/policy checks and an in-memory `FeedbackLoopLedger` without live LLM judge calls or persistent database storage.
+
