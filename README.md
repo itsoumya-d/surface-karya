@@ -925,3 +925,18 @@ Why native: It runs without a Python runtime using only the Go standard library,
 Run its tests: `cd go && go test -race ./...`
 
 Parity: the Go code and the original give the same answer on all 12 cases of `fixtures/shapesurfacepayload.json`, which `scripts/native_fixtures.py` writes by running the original.
+
+## Reusable Connector Onboarding Sanity-Check Harness (`connector_onboarding_harness.py`)
+
+After this, platform engineers can validate new connector manifests and agent-skill tool declarations (auth scheme, `vault://`/`secret://`/`env://` secret-ref hygiene with redaction, webhook signature headers, idempotency support, timeout budgets, uniqueness, and injected sanity probes) with one command:
+
+```bash
+python3 -m surface_karya.connector_onboarding_harness --eval
+pytest -v tests/test_connector_onboarding_harness.py
+```
+
+Measured on the fixed 12-case suite (`8` faulty, `4` valid): allow-all baseline blocks **`0 / 8`** -> `validate_connector_onboarding` blocks **`8 / 8`** and marks **`4 / 4`** ready (`6 / 6` pytest tests passing; exit `0` ready, `1` blocked, `2` invalid/error).
+
+### Limits
+- Validates declarative connector JSON manifests and synchronous `sanity_probe` callbacks locally without connecting to live external SaaS APIs, Okta, or AWS IAM.
+
