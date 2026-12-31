@@ -1,0 +1,9 @@
+{
+  "initialScore": 25,
+  "finalScore": 100,
+  "passed": true,
+  "roundsExecuted": 1,
+  "humanIssues": [],
+  "approvalRequired": true,
+  "wroteFiles": false
+}

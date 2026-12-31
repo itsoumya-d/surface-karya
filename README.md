@@ -959,3 +959,9 @@ Measured on the fixed 12-case suite (`run_agent_response_eval`): pass-through ba
 Together, `surface-karya` and [`intercoll-repayment-ops`](https://github.com/itsoumya-d/intercoll-repayment-ops) gate repayment-plan approval UI cards against public country rule packs (`packs/<country>/rules.json`) for affordability caps, contact-hour windows, and dispute/breathing-space human holds (`4/10` baseline -> `10/10` matched, `100/100` card score).
 Run end to end: `python3 integrations/intercoll-repayment-ops/run_example.py --ops-dir ../intercoll-repayment-ops` (tests: `pytest -v tests/test_intercoll_repayment_ops_integration.py`).
 
+## Integration with `risk-stream-eval`
+
+Together, `surface-karya` and [`risk-stream-eval`](https://github.com/itsoumya-d/risk-stream-eval) invoke `risk-stream-eval`'s public `scripts/skill_cli.mjs` (`inspect`/`repair`) over Node subprocess (zero copied code) and wrap the result in a rubric-verified `surface-karya` UI card (`verify_output`, `100/100`).
+Run end to end: `python3 integrations/risk-stream-eval/run_example.py --risk-stream-dir ../risk-stream-eval` (`pytest -v tests/test_risk_stream_eval_integration.py`).
+Measured across `20` iterations: `20 / 20` cards verified (`100/100` rubric score, `p95 = 0.413 ms` live / `0.091 ms` offline, `NEEDS_REVIEW` fallback for ungrounded citations).
+
