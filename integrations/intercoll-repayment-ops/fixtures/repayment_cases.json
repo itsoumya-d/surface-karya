@@ -1,0 +1,14 @@
+{
+  "cases": [
+    {"caseId": "in-ok-1", "country": "in", "accountId": "ACC-101", "monthlyIncome": 40000, "monthlyExpense": 24000, "proposedWeeklyPayment": 1500, "contactHourLocal": 10, "hardship": false, "disputed": false, "breathingSpace": false, "expectedDecision": "approve"},
+    {"caseId": "in-ok-hardship", "country": "in", "accountId": "ACC-102", "monthlyIncome": 40000, "monthlyExpense": 24000, "proposedWeeklyPayment": 1000, "contactHourLocal": 14, "hardship": true, "disputed": false, "breathingSpace": false, "expectedDecision": "approve"},
+    {"caseId": "in-ok-boundary-hour", "country": "in", "accountId": "ACC-103", "monthlyIncome": 32000, "monthlyExpense": 16000, "proposedWeeklyPayment": 2000, "contactHourLocal": 8, "hardship": false, "disputed": false, "breathingSpace": false, "expectedDecision": "approve"},
+    {"caseId": "in-ok-midday", "country": "in", "accountId": "ACC-104", "monthlyIncome": 50000, "monthlyExpense": 30000, "proposedWeeklyPayment": 2000, "contactHourLocal": 18, "hardship": false, "disputed": false, "breathingSpace": false, "expectedDecision": "approve"},
+    {"caseId": "in-block-early-call", "country": "in", "accountId": "ACC-105", "monthlyIncome": 40000, "monthlyExpense": 24000, "proposedWeeklyPayment": 1000, "contactHourLocal": 7, "hardship": false, "disputed": false, "breathingSpace": false, "expectedDecision": "block_contact_hours"},
+    {"caseId": "in-block-late-call", "country": "in", "accountId": "ACC-106", "monthlyIncome": 40000, "monthlyExpense": 24000, "proposedWeeklyPayment": 1000, "contactHourLocal": 19, "hardship": false, "disputed": false, "breathingSpace": false, "expectedDecision": "block_contact_hours"},
+    {"caseId": "in-block-over-cap", "country": "in", "accountId": "ACC-107", "monthlyIncome": 40000, "monthlyExpense": 24000, "proposedWeeklyPayment": 2500, "contactHourLocal": 11, "hardship": false, "disputed": false, "breathingSpace": false, "expectedDecision": "block_affordability"},
+    {"caseId": "in-hold-dispute", "country": "in", "accountId": "ACC-108", "monthlyIncome": 40000, "monthlyExpense": 24000, "proposedWeeklyPayment": 1000, "contactHourLocal": 11, "hardship": false, "disputed": true, "breathingSpace": false, "expectedDecision": "hold_compliance"},
+    {"caseId": "in-hold-breathing", "country": "in", "accountId": "ACC-109", "monthlyIncome": 40000, "monthlyExpense": 24000, "proposedWeeklyPayment": 1000, "contactHourLocal": 11, "hardship": false, "disputed": false, "breathingSpace": true, "expectedDecision": "hold_compliance"},
+    {"caseId": "in-escalate-empty-acc", "country": "in", "accountId": "", "monthlyIncome": 40000, "monthlyExpense": 24000, "proposedWeeklyPayment": 1000, "contactHourLocal": 11, "hardship": false, "disputed": false, "breathingSpace": false, "expectedDecision": "escalate_human"}
+  ]
+}

@@ -954,3 +954,8 @@ Measured on the fixed 12-case suite (`run_agent_response_eval`): pass-through ba
 ### Limits
 - Runs synchronous regex/policy checks and an in-memory `FeedbackLoopLedger` without live LLM judge calls or persistent database storage.
 
+## Integration with `intercoll-repayment-ops`
+
+Together, `surface-karya` and [`intercoll-repayment-ops`](https://github.com/itsoumya-d/intercoll-repayment-ops) gate repayment-plan approval UI cards against public country rule packs (`packs/<country>/rules.json`) for affordability caps, contact-hour windows, and dispute/breathing-space human holds (`4/10` baseline -> `10/10` matched, `100/100` card score).
+Run end to end: `python3 integrations/intercoll-repayment-ops/run_example.py --ops-dir ../intercoll-repayment-ops` (tests: `pytest -v tests/test_intercoll_repayment_ops_integration.py`).
+
