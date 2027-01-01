@@ -1,15 +1,22 @@
 # surface-karya
 
-Generative UI and agent-action verification runtime (Python stdlib, zero external runtime dependencies): scores, repairs, and audits UI surface payloads, multi-step tool workflows, SLA/Prometheus telemetry, and privacy/security invariants with human-in-the-loop escalation for non-mechanical faults.
+[![CI](https://github.com/itsoumya-d/surface-karya/actions/workflows/ci.yml/badge.svg)](https://github.com/itsoumya-d/surface-karya/actions/workflows/ci.yml)
+[![native](https://github.com/itsoumya-d/surface-karya/actions/workflows/native.yml/badge.svg)](https://github.com/itsoumya-d/surface-karya/actions/workflows/native.yml)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+Generative UI and agent-action verification runtime (Python stdlib, zero external runtime dependencies, plus a Go native core `shapesurfacepayload`): scores, repairs, and audits UI surface payloads, multi-step tool workflows, SLA/Prometheus telemetry, and privacy/security invariants with human-in-the-loop escalation for non-mechanical faults.
 
 **Measured impact (`verify_output` / `repair_output` & full suite):**
 - Lifts broken agent payloads from **`20/100 (passed=False)` to `100/100 (passed=True)`** across `['status', 'title', 'confidence_score', 'props_security']`, while reporting non-mechanical schema errors without guessing.
-- **191 / 191 pytest checks passing in 7.34s** locally (`pip install -e ".[test]" && pytest`).
+- **369 / 369 pytest checks passing in 82.78s** locally (`pip install -e ".[test]" && pytest`), latest `master` `CI` run `52895402238` green.
+- **Go native core (`shapesurfacepayload`)** parity-tested via `native.yml` run `52234794305` (`cd go && go test -race ./...`).
 
 ### Quick Start
 
 ```bash
-pip install -e ".[test]" && pytest
+pip install -e ".[test]" && pytest      # 369 passed
+cd go && go test -race ./...            # Go native core parity tests
 python3 -c '
 from surface_karya import verify_output, repair_output
 p = {"surface_id": "checkout", "component_type": "card", "title": "  Pay\x00  ", "confidence_score": 1.45, "props": {"__proto__": {"isAdmin": True}}}
